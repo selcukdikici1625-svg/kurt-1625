@@ -1,0 +1,14 @@
+partdown 3
+part "İşaret bayrağı dağıtıcısı" {
+  mass 2.2 kg
+  color "#f07d1a"
+  bought
+  designation "20 adet işaret bayrağı, yayla değil ağırlıkla bırakır, 24 V kilit"
+
+  sketch g1_sk on xy(428 mm) { o = rect(110 mm, 91.8 mm, center: [-235 mm, 709.1 mm], corner: 8 mm) }
+  g1 = extrude(g1_sk, 132 mm)
+  sketch g2_sk on xy(404 mm) { o = rect(80 mm, 60 mm, center: [-235 mm, 710 mm], corner: 4 mm) }
+  g2 = extrude(g2_sk, 24 mm)
+  color g2 "#4a5056"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

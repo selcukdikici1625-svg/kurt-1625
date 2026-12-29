@@ -1,0 +1,25 @@
+partdown 3
+part "Arka tampon taşıyıcısı" {
+  material "6061-T6"
+  color "#0f5a6b"
+  made by laser then saw then weld then coat
+  or made by machine, material "6061-T6"
+
+  sketch g1_sk on xy(320 mm) { o = rect(940 mm, 27.8 mm, center: [0 mm, 785.9 mm], corner: 3 mm) }
+  g1 = extrude(g1_sk, 40 mm)
+  sketch g2_sk on xy(292 mm) { o = rect(80 mm, 9.6 mm, center: [150 mm, 617.2 mm], corner: 4 mm) }
+  g2 = extrude(g2_sk, 92 mm)
+  sketch g3_sk on yz(124 mm) { o = polygon([[622 mm, 296 mm], [622 mm, 380 mm], [772 mm, 358 mm], [772 mm, 322 mm]]) }
+  g3 = extrude(g3_sk, 8 mm)
+  sketch g4_sk on yz(168 mm) { o = polygon([[622 mm, 296 mm], [622 mm, 380 mm], [772 mm, 358 mm], [772 mm, 322 mm]]) }
+  g4 = extrude(g4_sk, 8 mm)
+  sketch g5_sk on xy(292 mm) { o = rect(80 mm, 9.6 mm, center: [-150 mm, 617.2 mm], corner: 4 mm) }
+  g5 = extrude(g5_sk, 92 mm)
+  sketch g6_sk on yz(-176 mm) { o = polygon([[622 mm, 296 mm], [622 mm, 380 mm], [772 mm, 358 mm], [772 mm, 322 mm]]) }
+  g6 = extrude(g6_sk, 8 mm)
+  sketch g7_sk on yz(-132 mm) { o = polygon([[622 mm, 296 mm], [622 mm, 380 mm], [772 mm, 358 mm], [772 mm, 322 mm]]) }
+  g7 = extrude(g7_sk, 8 mm)
+  frame ft = place(origin: [0, 622 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  holes = hole(ft, at: [[-168 mm, 300 mm], [-168 mm, 376 mm], [-132 mm, 300 mm], [-132 mm, 376 mm], [132 mm, 300 mm], [132 mm, 376 mm], [168 mm, 300 mm], [168 mm, 376 mm]], d: 9 mm, depth: 9.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

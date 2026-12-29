@@ -1,0 +1,16 @@
+partdown 3
+part "Kilitlenebilir ana şalter" {
+  mass 0.5 kg
+  color "#4a5056"
+  bought
+  designation "Batarya ana şalteri 48 V DC 250 A, asma kilit delikli, IP67"
+
+  sketch g1_sk on xz(-661 mm) { o = circle(d: 46 mm, center: [135 mm, 535 mm]) }
+  g1 = extrude(g1_sk, 61 mm)
+  sketch g2_sk on xz(-668 mm) { o = rect(64 mm, 64 mm, center: [135 mm, 535 mm], corner: 6 mm) }
+  g2 = extrude(g2_sk, 7.8 mm)
+  sketch g3_sk on xz(-690 mm) { o = rect(14 mm, 46 mm, center: [135 mm, 535 mm], corner: 5 mm) }
+  g3 = extrude(g3_sk, 22 mm)
+  color g3 "#c8102e"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

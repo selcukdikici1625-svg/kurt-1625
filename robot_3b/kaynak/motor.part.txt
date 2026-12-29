@@ -1,0 +1,18 @@
+partdown 3
+part "Redüktörlü cer motoru" {
+  mass 11 kg
+  color "#4a5056"
+  bought
+  designation "48 V BLDC 750 W + planet redüktör i=50, 60 d/dk, 180 Nm, elektromanyetik frenli, IP67"
+
+  sketch g1_sk on xy(205 mm) { o = rect(8.5 mm, 110 mm, center: [253.25 mm, 540 mm], corner: 4 mm) }
+  g1 = extrude(g1_sk, 110 mm)
+  color g1 "#c3c9ce"
+  sketch g2_sk on yz(110 mm) { o = circle(d: 100 mm, center: [540 mm, 260 mm]) }
+  g2 = extrude(g2_sk, 139 mm)
+  sketch g3_sk on yz(12 mm) { o = circle(d: 112 mm, center: [540 mm, 260 mm]) }
+  g3 = extrude(g3_sk, 98 mm)
+  sketch g4_sk on yz(260 mm) { o = circle(d: 35.6 mm, center: [540 mm, 260 mm]) }
+  g4 = cut(g4_sk, depth: 102 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

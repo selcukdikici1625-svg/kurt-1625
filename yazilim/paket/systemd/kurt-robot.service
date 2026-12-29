@@ -1,0 +1,27 @@
+[Unit]
+Description=KURT 1625 robot ölçüm ve telsiz hizmeti
+After=network.target sound.target
+
+[Service]
+Type=notify
+User=kurt1625
+Group=kurt1625
+NotifyAccess=all
+SupplementaryGroups=audio dialout
+ExecStart=/usr/bin/kurt-robot
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryDenyWriteExecute=yes
+UMask=0027
+RuntimeDirectory=kurt1625
+StateDirectory=kurt1625
+
+[Install]
+WantedBy=multi-user.target

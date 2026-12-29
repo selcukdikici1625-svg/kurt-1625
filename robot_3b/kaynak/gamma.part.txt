@@ -1,0 +1,14 @@
+partdown 3
+part "Gama spektrometresi" {
+  mass 1.6 kg
+  color "#f07d1a"
+  bought
+  designation "NaI(Tl) 2x2 inç + GM tüp, 0,01 µSv/h - 1 Sv/h, IP67"
+
+  sketch g1_sk on xy(172 mm) { o = circle(d: 64 mm, center: [0 mm, -852 mm]) }
+  g1 = extrude(g1_sk, 180 mm)
+  sketch g2_sk on xy(236 mm) { o = rect(70 mm, 30 mm, center: [0, -830 mm]) - circle(d: 31 mm, center: [0, -800 mm]) }
+  g2 = extrude(g2_sk, 52 mm)
+  color g2 "#4a5056"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

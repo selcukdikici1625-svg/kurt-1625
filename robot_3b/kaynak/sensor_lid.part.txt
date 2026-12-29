@@ -1,0 +1,15 @@
+partdown 3
+part "Zemin tarama kapağı" {
+  material "HDPE" (density: 960 kg/m3)
+  color "#e6e9ea"
+  made by cnc_router
+  or made by laser, material "HDPE"
+
+  sketch kapak_sk on xy(82.2 mm) { o = rect(1080 mm, 250 mm, center: [0, -1010 mm], corner: 40 mm) }
+  kapak = extrude(kapak_sk, 6 mm)
+  sketch halka_sk on xy(88.2 mm) { o = repeat(circle(d: 214 mm), at: [[-370 mm, -1010 mm], [0, -1010 mm], [370 mm, -1010 mm]]) - repeat(circle(d: 200 mm), at: [[-370 mm, -1010 mm], [0, -1010 mm], [370 mm, -1010 mm]]) }
+  halka = extrude(halka_sk, 0.5 mm)
+  color halka "#0f5a6b"
+  vida = hole(kapak.top, at: [[-197 mm, -1038 mm], [-197 mm, -972 mm], [-133 mm, -1038 mm], [-133 mm, -972 mm], [133 mm, -1038 mm], [133 mm, -972 mm], [197 mm, -1038 mm], [197 mm, -972 mm]], d: 8.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

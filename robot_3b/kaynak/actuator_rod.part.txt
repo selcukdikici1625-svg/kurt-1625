@@ -1,0 +1,14 @@
+partdown 3
+part "Piston mili" {
+  material "304 stainless"
+  color "#c3c9ce"
+  bought
+  designation ""
+
+  sketch rod_plan on xy(-200 mm) { rod = circle(d: 20 mm) }
+  rod = extrude(rod_plan, 235 mm)
+  sketch eye_plan on yz(-10 mm) { eye = slot(from: [0, 30 mm], to: [0, 46 mm], width: 22 mm) - circle(d: 10.2 mm, center: [0, 46 mm]) }
+  eye = extrude(eye_plan, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, 46 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

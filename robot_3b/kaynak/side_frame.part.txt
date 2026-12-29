@@ -1,0 +1,38 @@
+partdown 3
+part "Palet şasisi" {
+  material "6061-T6"
+  color "#565d63"
+  made by laser then weld then machine then coat
+  or made by machine, material "7075-T6"
+
+  param plaka = 18 mm in 14..18 mm "Şasi plakası kalınlığı"
+  // Tek plaka bogileri, üst makarayı ve gergi tekerini taşır
+  sketch truss on yz(410 mm) {
+    beam = slot(from: [-542.658 mm, 260 mm], to: [-390 mm, 225 mm], width: 116 mm, end_width: 100 mm) + slot(from: [-390 mm, 225 mm], to: [380 mm, 225 mm], width: 96 mm)
+    pads = repeat(circle(d: 64 mm), at: [[-320 mm, 200 mm], [0, 200 mm], [320 mm, 200 mm]])
+    stand = slot(from: [0, 230 mm], to: [0, 330 mm], width: 34 mm) + polygon([[-60 mm, 265 mm], [60 mm, 265 mm], [15 mm, 318 mm], [-15 mm, 318 mm]])
+    outline = round(beam + pads + stand, 12 mm)
+  }
+  plate = extrude(truss, plaka, both: true)
+  // why: düşme darbesinde gergi yuvası yırtılmasın diye iki yandan kalınlaşır
+  sketch cheek_plan on yz(410 mm) { cheek = circle(d: 158 mm, center: [-552.658 mm, 260 mm]) & slot(from: [-542.658 mm, 260 mm], to: [-390 mm, 225 mm], width: 116 mm, end_width: 100 mm) }
+  cheeks = extrude(cheek_plan, 34 mm, both: true)
+  // Gövdeye bağlanan borular
+  sketch tube_plan on yz(262 mm) { tubes = repeat(circle(d: 58 mm), at: [[-400 mm, 225 mm], [-160 mm, 225 mm], [160 mm, 225 mm], [400 mm, 225 mm]]) }
+  tubes = extrude(tube_plan, 148 mm)
+  sketch flange_plan on yz(262 mm) { flanges = repeat(rect(96 mm, 96 mm, corner: 10 mm), at: [[-400 mm, 225 mm], [-160 mm, 225 mm], [160 mm, 225 mm], [400 mm, 225 mm]]) }
+  flanges = extrude(flange_plan, 10 mm)
+  flange_welds = fillet(edges(flanges.right, tubes.sides, concave), 6 mm)
+  plate_welds = fillet(edges(plate.left, tubes.sides, concave), 6 mm)
+  frame inner = place(origin: [262 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  bores = hole(flanges.left, at: [[400 mm, 225 mm], [160 mm, 225 mm], [-160 mm, 225 mm], [-400 mm, 225 mm]], d: 38 mm, depth: 125 mm)
+  bolt_holes = hole(flanges.left, at: [[436 mm, 189 mm], [436 mm, 261 mm], [364 mm, 189 mm], [364 mm, 261 mm], [196 mm, 189 mm], [196 mm, 261 mm], [124 mm, 189 mm], [124 mm, 261 mm], [-124 mm, 189 mm], [-124 mm, 261 mm], [-196 mm, 189 mm], [-196 mm, 261 mm], [-364 mm, 189 mm], [-364 mm, 261 mm], [-436 mm, 189 mm], [-436 mm, 261 mm]], d: 11 mm, depth: 10.5 mm)
+  // Bogi pimleri ve üst makara mili
+  sketch bore_plan on yz(380 mm) { b = repeat(circle(d: 20.1 mm), at: [[-320 mm, 200 mm], [0, 200 mm], [320 mm, 200 mm], [0, 330 mm]]) }
+  pivots = cut(bore_plan, depth: 60 mm, from: -60 mm)
+  // Palet gerdirme yuvası: içindeki cıvata mili öne iter
+  sketch slot_plan on yz(410 mm) { slot = slot(from: [-553.658 mm, 260 mm], to: [-540.658 mm, 260 mm], width: 20.4 mm) + rect(50 mm, 20.4 mm, center: [-527.658 mm, 260 mm]) + rect(42 mm, 27 mm, center: [-501.658 mm, 260 mm], corner: 5.4 mm) }
+  tension_slot = cut(slot_plan, depth: 40 mm, both: true)
+  frame screw_seats = axis(bolt_holes, at: flanges.right)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

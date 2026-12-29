@@ -1,0 +1,14 @@
+partdown 3
+part "Doğrultma pistonu mili" {
+  material "304 stainless"
+  color "#c3c9ce"
+  bought
+  designation ""
+
+  sketch g1_sk on xy(-172 mm) { o = circle(d: 30 mm, center: [0 mm, 0 mm]) }
+  g1 = extrude(g1_sk, 322 mm)
+  sketch g2_sk on xz(-12 mm) { o = slot(from: [0, 144 mm], to: [0, 172 mm], width: 32 mm) - circle(d: 16.2 mm, center: [0, 172 mm]) }
+  g2 = extrude(g2_sk, 24 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pin = place(origin: [0, 0, 172 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

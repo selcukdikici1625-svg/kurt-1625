@@ -1,0 +1,17 @@
+partdown 3
+part "Acil durdurma düğmesi" {
+  mass 0.35 kg
+  color "#f2c200"
+  bought
+  designation "Acil stop Ø40 mantar, kutulu, IP67, 2 NC"
+
+  sketch g1_sk on xy { o = rect(76 mm, 76 mm, corner: 8 mm) }
+  g1 = extrude(g1_sk, 52 mm)
+  sketch g2_sk on xy(52 mm) { o = circle(d: 24 mm) }
+  g2 = extrude(g2_sk, 10 mm)
+  color g2 "#4a5056"
+  sketch mantar_sk on xy(62 mm) { o = circle(d: 42 mm) }
+  mantar = extrude(mantar_sk, 16 mm)
+  color mantar "#c8102e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

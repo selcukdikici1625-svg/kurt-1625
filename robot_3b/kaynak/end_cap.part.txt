@@ -1,0 +1,15 @@
+partdown 3
+part "Mil başı cıvatası ve pulu" {
+  material "304 stainless"
+  color "#c3c9ce"
+  bought
+  designation "ISO 4014 M8 x 20 + pul 8x26"
+
+  sketch washer_sk on yz { washer = circle(d: 26 mm) }
+  washer = extrude(washer_sk, 2.5 mm)
+  sketch head_sk on washer.right { head = ngon(6, across: 13 mm) }
+  head = extrude(head_sk, 5.3 mm)
+  sketch shank_sk on washer.left { shank = circle(d: 8 mm) }
+  shank = extrude(shank_sk, 17 mm)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

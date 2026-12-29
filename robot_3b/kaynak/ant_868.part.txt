@@ -1,0 +1,14 @@
+partdown 3
+part "868 MHz kumanda anteni" {
+  mass 0.2 kg
+  color "#4a5056"
+  bought
+  designation "868 MHz 5 dBi çubuk anten, N tipi, IP67"
+
+  kol = tube(along: [[-322 mm, 610 mm, 960 mm], [-372 mm, 610 mm, 960 mm], [-372 mm, 610 mm, 1070 mm]], d: 20 mm, bend: 25 mm)
+  sketch g1_sk on xy(1066 mm) { o = circle(d: 28 mm, center: [-372 mm, 610 mm]) }
+  g1 = extrude(g1_sk, 44 mm)
+  sketch g2_sk on xy(1110 mm) { o = circle(d: 18 mm, center: [-372 mm, 610 mm]) }
+  g2 = extrude(g2_sk, 360 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

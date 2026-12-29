@@ -1,0 +1,17 @@
+partdown 3
+part "Stereo ve termal kamera" {
+  mass 1.1 kg
+  color "#e6e9ea"
+  bought
+  designation "Stereo derinlik kamerası + 320x240 termal kamera, ısıtmalı cam, IP67"
+
+  sketch g1_sk on xy(958 mm) { o = rect(190 mm, 49 mm, center: [0 mm, -550.5 mm], corner: 10 mm) }
+  g1 = extrude(g1_sk, 84 mm)
+  sketch g2_sk on xz(575 mm) { o = rect(170 mm, 60 mm, center: [0, 1000 mm], corner: 12 mm) }
+  g2 = extrude(g2_sk, 1.5 mm)
+  color g2 "#22303c"
+  sketch g3_sk on xz(576.5 mm) { o = repeat(circle(d: 34 mm), at: [[-58 mm, 1000 mm], [0, 1000 mm], [58 mm, 1000 mm]]) }
+  g3 = extrude(g3_sk, 4 mm)
+  color g3 "#0f5a6b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

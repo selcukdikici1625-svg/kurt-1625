@@ -1,0 +1,29 @@
+[Unit]
+Description=KURT 1625 sürüş, engelden dolanma ve doğrulma
+After=kurt-robot.service
+Requires=kurt-robot.service
+
+[Service]
+Type=exec
+User=kurt1625
+Group=kurt1625
+SupplementaryGroups=dialout
+ExecStart=/usr/bin/kurt-surus
+Restart=on-failure
+RestartSec=2
+CPUSchedulingPolicy=rr
+CPUSchedulingPriority=20
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_CAN
+UMask=0027
+RuntimeDirectory=kurt1625/nokta
+RuntimeDirectoryPreserve=yes
+StateDirectory=kurt1625
+
+[Install]
+WantedBy=multi-user.target

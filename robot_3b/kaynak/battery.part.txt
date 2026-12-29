@@ -1,0 +1,17 @@
+partdown 3
+part "LiFePO4 batarya 48 V 100 Ah" {
+  mass 42 kg
+  color "#1f6fc4"
+  bought
+  designation "LiFePO4 51,2 V 100 Ah, BMS, CAN, IP65, 440 x 380 x 220 mm"
+
+  sketch g1_sk on xy(144 mm) { o = rect(440 mm, 380 mm, center: [0 mm, 0 mm], corner: 12 mm) }
+  g1 = extrude(g1_sk, 220 mm)
+  sketch g2_sk on xy(364 mm) { o = rect(40 mm, 40 mm, center: [170 mm, -150 mm], corner: 6 mm) }
+  g2 = extrude(g2_sk, 12 mm)
+  color g2 "#c8102e"
+  sketch g3_sk on xy(364 mm) { o = rect(40 mm, 40 mm, center: [-170 mm, -150 mm], corner: 6 mm) }
+  g3 = extrude(g3_sk, 12 mm)
+  color g3 "#4a5056"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

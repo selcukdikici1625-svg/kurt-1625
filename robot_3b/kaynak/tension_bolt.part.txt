@@ -1,0 +1,14 @@
+partdown 3
+part "Palet gerdirme cıvatası" {
+  material "304 stainless"
+  color "#c3c9ce"
+  bought
+  designation "ISO 4762 M10 x 60"
+
+  sketch shank_sk on xz { shank = circle(d: 10 mm) }
+  shank = extrude(shank_sk, 62 mm)
+  sketch head_sk on shank.back { head = circle(d: 16 mm) }
+  head = extrude(head_sk, 10 mm)
+  socket = hole(head.back, at: [0, 0], d: 8 mm, depth: 5 mm)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

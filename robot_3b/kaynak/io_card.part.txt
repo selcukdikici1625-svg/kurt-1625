@@ -1,0 +1,14 @@
+partdown 3
+part "KURT-IO kartı ve kutusu" {
+  mass 0.35 kg
+  color "#0f5a6b"
+  bought
+  designation "KURT-IO sensör kartı, alüminyum kutuda, IP54"
+
+  sketch g1_sk on xy(423.2 mm) { o = rect(140 mm, 100 mm, center: [-380 mm, 542 mm], corner: 5 mm) }
+  g1 = extrude(g1_sk, 31.8 mm)
+  sketch g2_sk on xy(455 mm) { o = rect(120 mm, 80 mm, center: [-380 mm, 542 mm], corner: 3 mm) }
+  g2 = extrude(g2_sk, 1 mm)
+  color g2 "#f2c200"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

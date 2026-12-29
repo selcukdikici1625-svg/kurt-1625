@@ -1,0 +1,66 @@
+﻿Tür;Parça;Adet;Özellik / malzeme
+Satın alınır;3B lidar;1;3B lidar 32 kanal, 120 m, 360 derece, IP67
+Satın alınır;868 MHz kumanda anteni;1;868 MHz 5 dBi çubuk anten, N tipi, IP67
+Satın alınır;Acil durdurma düğmesi;3;Acil stop Ø40 mantar, kutulu, IP67, 2 NC
+Satın alınır;Arka temas tamponu;1;Basınca duyarlı güvenlik tamponu 60 mm derin, 960 mm, 2 NC, PL d
+Satın alınır;Bombe başlı vida;70;304 stainless
+Satın alınır;Cer mili Ø35;2;Ø35 h6 x 278 mm, 10x8 kamalı, iki ucu M8
+Satın alınır;Doğrultma pistonu gövdesi;4;48 V elektrikli silindir 15 kN, strok 160 mm, kendinden kilitli, IP66
+Satın alınır;Doğrultma pistonu mili;4;304 stainless
+Satın alınır;Endüstriyel bilgisayar (Debian);1;Fansız endüstriyel PC, Atom x6425E, 9-48 V DC, -40..70 C, 2x GbE, 4x COM, CAN, TPM 2.0, SPI flashta kalıcı BIOS şifresi
+Satın alınır;Gama spektrometresi;1;NaI(Tl) 2x2 inç + GM tüp, 0,01 µSv/h - 1 Sv/h, IP67
+Satın alınır;Gaz ve parçacık örnekleyici;1;PID + elektrokimyasal gaz + aerosol sayacı, pompalı, IP54
+Satın alınır;Gergi tekeri Ø220;4;PU kaplı döküm teker Ø220x60, 2 adet 6004-2RS rulmanlı
+Satın alınır;Güvenlik PLC ve elektrik panosu;1;DIN ray panosu: güvenlik PLC (PL e), 63 A Class T sigorta, B10 kesiciler, 48/24 V ve 48/13,8 V dönüştürücü, kontaktör
+Satın alınır;HF anten ayarlayıcı;1;Otomatik anten ayarlayıcı 1,8-30 MHz, 125 W, uzun tel/çubuk, IP67
+Satın alınır;HF telsiz 100 W;1;HF alıcı-verici 1,6-30 MHz, 100 W, SSB veri kipi, Hamlib uyumlu, 13,8 V
+Satın alınır;HF çubuk anten 2,5 m;1;HF çubuk anten 2,5 m, yaylı taban, yatırma mafsalı, NVIS için yatık kullanılabilir
+Satın alınır;Hava istasyonu;1;Ultrasonik rüzgâr, yağmur, sıcaklık sensörü, IP66
+Satın alınır;KURT-IO kartı ve kutusu;1;KURT-IO sensör kartı, alüminyum kutuda, IP54
+Satın alınır;Kablosuz stop ve kumanda alıcısı;1;868 MHz kumanda alıcısı, 2 NC güvenlik rölesi, PL e, sinyal kesilince 0,5 s içinde açar
+Satın alınır;Kaldırma halkası M12;4;DIN 580 M12 x 20 kaldırma mapası, düz çekişte 340 kg, 45 derecede 240 kg
+Satın alınır;Katlanır güneş kanadı 120 W;2;Karbon sırtlı esnek monokristal PV 470 x 900 mm, 120 W
+Satın alınır;Kauçuk burulma yayı ve bogi mili;6;Kauçuk-metal burulma elemanı Ø58x28, Ø20 milli, 60 Shore A
+Satın alınır;Kauçuk palet 180 mm;2;Çelik telli kauçuk palet 180 mm, hatve 66.83 mm, 45 bakla
+Satın alınır;Kilitlenebilir ana şalter;1;Batarya ana şalteri 48 V DC 250 A, asma kilit delikli, IP67
+Satın alınır;LiFePO4 batarya 48 V 100 Ah;1;LiFePO4 51,2 V 100 Ah, BMS, CAN, IP65, 440 x 380 x 220 mm
+Satın alınır;Metal dedektör bobinleri;3;Darbe endüksiyonlu bobin Ø200 mm
+Satın alınır;Mil başı cıvatası ve pulu;30;ISO 4014 M8 x 20 + pul 8x26
+Satın alınır;Orta güneş paneli 160 W;1;Cam-cam monokristal PV 980 x 900 mm, 160 W, 5 mm emniyet camı
+Satın alınır;Otomatik şarj kontağı;1;Otonom şarj kontağı 48 V 40 A, enerjisiz yaklaşır
+Satın alınır;Palet gerdirme cıvatası;2;ISO 4762 M10 x 60
+Satın alınır;Panel kaldırma pistonu gövdesi;1;24 V lineer aktüatör 1500 N, strok 200 mm, kendinden kilitli, IP66
+Satın alınır;Piston mili;1;304 stainless
+Satın alınır;RTK GNSS anteni;2;RTK GNSS anten, L1/L2/L5, IP67
+Satın alınır;Redüktörlü cer motoru;2;48 V BLDC 750 W + planet redüktör i=50, 60 d/dk, 180 Nm, elektromanyetik frenli, IP67
+Satın alınır;Stereo ve termal kamera;1;Stereo derinlik kamerası + 320x240 termal kamera, ısıtmalı cam, IP67
+Satın alınır;Tepe lambası;1;24 V LED tepe lambası + 95 dB siren, IP65
+Satın alınır;Ultrasonik sensör;8;Ultrasonik mesafe sensörü M30, 0,2-4 m, IP67
+Satın alınır;Yere nüfuz eden radar;1;Yer radarı 900 MHz, 220 x 150 x 80 mm, IP67
+Satın alınır;Yol tekeri Ø140;24;PU kaplı alüminyum teker Ø140x60, 2 adet 6004-2RS rulmanlı
+Satın alınır;Ön temas tamponu;1;Basınca duyarlı güvenlik tamponu, metalsiz, 60 mm derin, 2 NC, PL d
+Satın alınır;İşaret bayrağı dağıtıcısı;1;20 adet işaret bayrağı, yayla değil ağırlıkla bırakır, 24 V kilit
+Üretilir;Ad plakası ve kurt logosu;1;304 stainless
+Üretilir;Alt tekne;1;5083-H111
+Üretilir;Arka koruma çemberi;1;6061-T6
+Üretilir;Arka tampon taşıyıcısı;1;6061-T6
+Üretilir;Batarya kelepçesi;2;304 stainless
+Üretilir;Bogi kolu;6;6061-T6
+Üretilir;Cer dişlisi;2;6061-T6
+Üretilir;Doğrultma kolu menteşe braketi;4;S355
+Üretilir;Doğrultma kolu ve yan koruma (sağ);1;S355
+Üretilir;Doğrultma kolu ve yan koruma (sol);1;S355
+Üretilir;Gergi mili Ø20;2;4140 steel
+Üretilir;Metalsiz tarama kolu;1;GFRP
+Üretilir;Palet şasisi;2;6061-T6
+Üretilir;Piston arka yatağı;2;5083-H111
+Üretilir;Sağ servis kapağı;1;5083-H111
+Üretilir;Sensör direği;1;6061-T6
+Üretilir;Sol servis kapağı;1;5083-H111
+Üretilir;Tarama kolu braketi;1;S355
+Üretilir;Teker mili Ø20;12;4140 steel
+Üretilir;Zemin tarama kapağı;1;HDPE
+Üretilir;Zemin tarama teknesi;1;HDPE
+Üretilir;Çatı çerçevesi;1;6061-T6
+Üretilir;Üst gövde;1;5083-H111
+Üretilir;Üst kapak ve kuyu;1;5083-H111

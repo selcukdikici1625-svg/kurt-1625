@@ -1,0 +1,35 @@
+partdown 3
+part "HF çubuk anten 2,5 m" {
+  mass 2.8 kg
+  color "#4a5056"
+  bought
+  designation "HF çubuk anten 2,5 m, yaylı taban, yatırma mafsalı, NVIS için yatık kullanılabilir"
+
+  sketch g1_sk on xy(590.5 mm) { o = circle(d: 70 mm, center: [390 mm, 707 mm]) }
+  g1 = extrude(g1_sk, 21.5 mm)
+  color g1 "#e6e9ea"
+  sketch g2_sk on xy(612 mm) { o = circle(d: 30 mm, center: [390 mm, 707 mm]) }
+  g2 = extrude(g2_sk, 28 mm)
+  sketch g3_sk on xy(640 mm) { o = circle(d: 52 mm, center: [390 mm, 707 mm]) }
+  g3 = extrude(g3_sk, 11 mm)
+  sketch g4_sk on xy(658 mm) { o = circle(d: 52 mm, center: [390 mm, 707 mm]) }
+  g4 = extrude(g4_sk, 11 mm)
+  sketch g5_sk on xy(676 mm) { o = circle(d: 52 mm, center: [390 mm, 707 mm]) }
+  g5 = extrude(g5_sk, 11 mm)
+  sketch g6_sk on xy(694 mm) { o = circle(d: 52 mm, center: [390 mm, 707 mm]) }
+  g6 = extrude(g6_sk, 11 mm)
+  sketch g7_sk on xy(712 mm) { o = circle(d: 52 mm, center: [390 mm, 707 mm]) }
+  g7 = extrude(g7_sk, 11 mm)
+  sketch g8_sk on xy(730 mm) { o = circle(d: 52 mm, center: [390 mm, 707 mm]) }
+  g8 = extrude(g8_sk, 11 mm)
+  sketch g9_sk on xy(640 mm) { o = circle(d: 30 mm, center: [390 mm, 707 mm]) }
+  g9 = extrude(g9_sk, 120 mm)
+  sketch g10_sk on xy(760 mm) { o = circle(d: 22 mm, center: [390 mm, 707 mm]) }
+  g10 = extrude(g10_sk, 740 mm)
+  sketch g11_sk on xy(1500 mm) { o = circle(d: 12 mm, center: [390 mm, 707 mm]) }
+  g11 = extrude(g11_sk, 1600 mm)
+  sketch g12_sk on xy(3100 mm) { o = circle(d: 20 mm, center: [390 mm, 707 mm]) }
+  g12 = extrude(g12_sk, 16 mm)
+  color g12 "#c8102e"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

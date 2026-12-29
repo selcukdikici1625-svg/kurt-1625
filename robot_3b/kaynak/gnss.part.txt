@@ -1,0 +1,14 @@
+partdown 3
+part "RTK GNSS anteni" {
+  mass 0.35 kg
+  color "#f7f8f8"
+  bought
+  designation "RTK GNSS anten, L1/L2/L5, IP67"
+
+  sketch g1_sk on xy(0 mm) { o = circle(d: 110 mm, center: [0 mm, 0 mm]) }
+  g1 = extrude(g1_sk, 14 mm)
+  sketch dom_sk on xy(14 mm) { o = circle(d: 150 mm) }
+  dom = extrude(dom_sk, 34 mm)
+  kub = fillet(edges(dom.end, dom.sides), 26 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Tarama kolu braketi" {
+  material "S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#0f5a6b"
+  made by laser then weld then coat
+  or made by machine, material "S355"
+
+  sketch pl_sk on xz(612.4 mm) { o = rect(420 mm, 130 mm, center: [0, 322 mm], corner: 8 mm) }
+  pl = extrude(pl_sk, 10 mm)
+  sketch g2_sk on yz(-193 mm) { o = polygon([[-620 mm, 270 mm], [-620 mm, 374 mm], [-690 mm, 350 mm], [-690 mm, 294 mm]]) - circle(d: 20.2 mm, center: [-668 mm, 322 mm]) }
+  g2 = extrude(g2_sk, 8 mm)
+  sketch g3_sk on yz(-145 mm) { o = polygon([[-620 mm, 270 mm], [-620 mm, 374 mm], [-690 mm, 350 mm], [-690 mm, 294 mm]]) - circle(d: 20.2 mm, center: [-668 mm, 322 mm]) }
+  g3 = extrude(g3_sk, 8 mm)
+  sketch g4_sk on yz(137 mm) { o = polygon([[-620 mm, 270 mm], [-620 mm, 374 mm], [-690 mm, 350 mm], [-690 mm, 294 mm]]) - circle(d: 20.2 mm, center: [-668 mm, 322 mm]) }
+  g4 = extrude(g4_sk, 8 mm)
+  sketch g5_sk on yz(185 mm) { o = polygon([[-620 mm, 270 mm], [-620 mm, 374 mm], [-690 mm, 350 mm], [-690 mm, 294 mm]]) - circle(d: 20.2 mm, center: [-668 mm, 322 mm]) }
+  g5 = extrude(g5_sk, 8 mm)
+  holes = hole(pl.front, at: [[-120 mm, 272 mm], [-120 mm, 372 mm], [-40 mm, 272 mm], [-40 mm, 372 mm], [40 mm, 272 mm], [40 mm, 372 mm], [120 mm, 272 mm], [120 mm, 372 mm]], d: 11 mm)
+  frame seats = axis(holes, at: pl.front)
+  frame pivot = place(origin: [0, -668 mm, 322 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Doğrultma pistonu gövdesi" {
+  mass 5.5 kg
+  color "#4a5056"
+  bought
+  designation "48 V elektrikli silindir 15 kN, strok 160 mm, kendinden kilitli, IP66"
+
+  sketch g1_sk on xz(-12 mm) { o = slot(from: [0, 0], to: [30 mm, 0], width: 34 mm) - circle(d: 16.2 mm) }
+  g1 = extrude(g1_sk, 24 mm)
+  sketch g2_sk on yz(26 mm) { o = circle(d: 42 mm, center: [0 mm, 0 mm]) }
+  g2 = extrude(g2_sk, 242 mm)
+  sketch g3_sk on xy(-22.4 mm) { o = rect(80 mm, 60 mm, center: [66 mm, 0 mm], corner: 6 mm) }
+  g3 = extrude(g3_sk, 44.8 mm)
+  sketch g4_sk on yz(270 mm) { o = circle(d: 30.4 mm, center: [0 mm, 0 mm]) }
+  g4 = cut(g4_sk, depth: 180 mm)
+  frame pin = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame out = place(origin: [268 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

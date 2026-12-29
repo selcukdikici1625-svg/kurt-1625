@@ -1,0 +1,16 @@
+partdown 3
+part "Doğrultma kolu menteşe braketi" {
+  material "S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)
+  color "#0f5a6b"
+  made by laser then weld then coat
+  or made by machine, material "S355"
+
+  sketch g1_sk on xz(30 mm) { o = polygon([[-29.8 mm, -70 mm], [-29.8 mm, -14 mm], [-14 mm, 22 mm], [16 mm, 22 mm], [24 mm, 0], [16 mm, -22 mm]]) }
+  g1 = extrude(g1_sk, 8 mm)
+  sketch g2_sk on xz(-38 mm) { o = polygon([[-29.8 mm, -70 mm], [-29.8 mm, -14 mm], [-14 mm, 22 mm], [16 mm, 22 mm], [24 mm, 0], [16 mm, -22 mm]]) }
+  g2 = extrude(g2_sk, 8 mm)
+  sketch g3_sk on xz(-42 mm) { o = circle(d: 16 mm, center: [0 mm, 0 mm]) }
+  g3 = extrude(g3_sk, 84 mm)
+  color g3 "#c3c9ce"
+  frame c = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+﻿Yerler;Adet;Değer / ürün;Kılıf;Üretici
+C1;1;4,7 uF 100 V;C_1210_3225Metric;genel
+C2;1;22 uF;C_1206_3216Metric;genel
+C3 C4 C5 C6 C7;5;100 nF;C_0805_2012Metric;genel
+D1;1;SMBJ33CA;D_SMB;Littelfuse veya eşdeğeri
+D2;1;SS16;D_SMA;Vishay veya eşdeğeri
+D3;1;Yeşil: besleme;LED_0805_2012Metric;genel
+D4;1;Sarı: çalışıyor;LED_0805_2012Metric;genel
+F1;1;0,5 A 60 V;Fuse_1812_4532Metric;genel
+J1;1;24 V giriş;TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal;genel
+J2;1;RS-485 A B GND;TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal;genel
+J3;1;Programlama (ISP);PinHeader_2x03_P2.54mm_Vertical;genel
+J4;1;Geiger darbesi;TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal;genel
+Q1;1;MMBT3904;SOT-23;onsemi veya eşdeğeri
+R1 R9;2;1k;R_0805_2012Metric;genel
+R2 R6 R8;3;10k;R_0805_2012Metric;genel
+R3;1;120;R_0805_2012Metric;genel
+R4 R5;2;4,7k;R_0805_2012Metric;genel
+R7;1;100k;R_0805_2012Metric;genel
+U1;1;ATmega328P-AU;TQFP-32_7x7mm_P0.8mm;Microchip
+U2;1;R-78HB3.3-0.5;Converter_DCDC_RECOM_R-78HB-0.5_THT;RECOM
+U3;1;SP3485EN;SOIC-8_3.9x4.9mm_P1.27mm;MaxLinear
+U4;1;LIS3DH eğim;LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y;STMicroelectronics

@@ -1,0 +1,11 @@
+partdown 3
+part "Ön temas tamponu" {
+  material "PU foam" (density: 160 kg/m3)
+  color "#f2c200"
+  bought
+  designation "Basınca duyarlı güvenlik tamponu, metalsiz, 60 mm derin, 2 NC, PL d"
+
+  sketch g1_sk on xy(38 mm) { o = rect(1200 mm, 200 mm, center: [0, -1100 mm], corner: 60 mm) - rect(1081 mm, 260 mm, center: [0, -1005 mm], corner: 40 mm) }
+  g1 = extrude(g1_sk, 46 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

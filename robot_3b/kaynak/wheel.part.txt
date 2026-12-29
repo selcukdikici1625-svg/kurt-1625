@@ -1,0 +1,12 @@
+partdown 3
+part "Yol tekeri Ø140" {
+  material "PA6" (density: 1140 kg/m3)
+  color "#8f979e"
+  bought
+  designation "PU kaplı alüminyum teker Ø140x60, 2 adet 6004-2RS rulmanlı"
+
+  param cap = 140 mm in 60..160 mm "Çap"
+  sketch half on xy { half = polygon([[20 mm, 10 mm], [20 mm, cap / 2 - 14 mm], [22 mm, cap / 2 - 3 mm], [25 mm, cap / 2], [77 mm, cap / 2], [80 mm, cap / 2 - 3 mm], [80 mm, cap / 2 - 11 mm], [58 mm, cap / 2 - 15 mm], [58 mm, 25 mm], [80 mm, 23 mm], [80 mm, 10 mm]]) }
+  wheel = revolve(half, axis: x)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

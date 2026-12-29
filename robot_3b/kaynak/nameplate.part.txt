@@ -1,0 +1,36 @@
+partdown 3
+part "Ad plakası ve kurt logosu" {
+  material "304 stainless"
+  color "#0f5a6b"
+  made by laser then engrave
+  or made by cnc_router, material "304 stainless"
+
+  sketch g1_sk on xz(-662 mm) { o = rect(190 mm, 78 mm, center: [-55 mm, 545 mm], corner: 6 mm) }
+  g1 = extrude(g1_sk, 1.8 mm)
+  frame yz_arka = place(origin: [-55 mm, 662 mm, 545 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch logo_kulak_ve_yuz_sk on yz_arka { o = polygon([[-58 mm, 21.238 mm], [-51.465 mm, 23.851 mm], [-46.891 mm, 22.545 mm], [-39.05 mm, 34.96 mm], [-36.436 mm, 17.97 mm], [-31.861 mm, 5.554 mm], [-33.822 mm, -1.634 mm], [-29.901 mm, -6.208 mm], [-37.743 mm, -8.822 mm], [-41.663 mm, -15.356 mm], [-48.198 mm, -19.277 mm], [-51.465 mm, -27.772 mm], [-58 mm, -31.04 mm]]) + polygon([[-58 mm, 21.238 mm], [-64.535 mm, 23.851 mm], [-69.109 mm, 22.545 mm], [-76.95 mm, 34.96 mm], [-79.564 mm, 17.97 mm], [-84.139 mm, 5.554 mm], [-82.178 mm, -1.634 mm], [-86.099 mm, -6.208 mm], [-78.257 mm, -8.822 mm], [-74.337 mm, -15.356 mm], [-67.802 mm, -19.277 mm], [-64.535 mm, -27.772 mm], [-58 mm, -31.04 mm]]) }
+  logo_kulak_ve_yuz = extrude(logo_kulak_ve_yuz_sk, 0.4 mm)
+  color logo_kulak_ve_yuz "#ffffff"
+  sketch logo_kulak_ic_sk on yz_arka { o = polygon([[-44.277 mm, 21.238 mm], [-39.703 mm, 29.079 mm], [-38.396 mm, 17.317 mm], [-41.663 mm, 16.01 mm]]) + polygon([[-71.723 mm, 21.238 mm], [-76.297 mm, 29.079 mm], [-77.604 mm, 17.317 mm], [-74.337 mm, 16.01 mm]]) }
+  logo_kulak_ic = extrude(logo_kulak_ic_sk, 0.7 mm)
+  color logo_kulak_ic "#f2c200"
+  sketch logo_kas_sk on yz_arka { o = polygon([[-54.733 mm, 10.782 mm], [-43.624 mm, 13.396 mm], [-37.743 mm, 6.861 mm], [-39.703 mm, 3.594 mm], [-46.238 mm, 6.208 mm], [-54.079 mm, 2.287 mm]]) + polygon([[-61.267 mm, 10.782 mm], [-72.376 mm, 13.396 mm], [-78.257 mm, 6.861 mm], [-76.297 mm, 3.594 mm], [-69.762 mm, 6.208 mm], [-61.921 mm, 2.287 mm]]) }
+  logo_kas = extrude(logo_kas_sk, 0.7 mm)
+  color logo_kas "#0f5a6b"
+  sketch logo_goz_sk on yz_arka { o = polygon([[-50.812 mm, 1.634 mm], [-42.317 mm, 4.248 mm], [-44.931 mm, -0.327 mm], [-48.851 mm, -0.98 mm]]) + polygon([[-65.188 mm, 1.634 mm], [-73.683 mm, 4.248 mm], [-71.069 mm, -0.327 mm], [-67.149 mm, -0.98 mm]]) }
+  logo_goz = extrude(logo_goz_sk, 0.7 mm)
+  color logo_goz "#f2c200"
+  sketch logo_yanak_sk on yz_arka { o = polygon([[-52.119 mm, -2.941 mm], [-44.931 mm, -3.594 mm], [-38.396 mm, -6.208 mm], [-42.97 mm, -10.782 mm], [-48.198 mm, -14.05 mm], [-52.119 mm, -8.822 mm]]) + polygon([[-63.881 mm, -2.941 mm], [-71.069 mm, -3.594 mm], [-77.604 mm, -6.208 mm], [-73.03 mm, -10.782 mm], [-67.802 mm, -14.05 mm], [-63.881 mm, -8.822 mm]]) }
+  logo_yanak = extrude(logo_yanak_sk, 0.7 mm)
+  color logo_yanak "#0f5a6b"
+  sketch logo_burun_sirt_sk on yz_arka { o = polygon([[-58 mm, 15.356 mm], [-55.713 mm, 9.475 mm], [-55.059 mm, -0.98 mm], [-53.426 mm, -12.089 mm], [-58 mm, -14.05 mm]]) + polygon([[-58 mm, 15.356 mm], [-60.287 mm, 9.475 mm], [-60.941 mm, -0.98 mm], [-62.574 mm, -12.089 mm], [-58 mm, -14.05 mm]]) }
+  logo_burun_sirt = extrude(logo_burun_sirt_sk, 0.7 mm)
+  color logo_burun_sirt "#0f5a6b"
+  sketch logo_burun_sk on yz_arka { o = polygon([[-58 mm, -17.317 mm], [-53.099 mm, -16.01 mm], [-54.406 mm, -21.238 mm], [-58 mm, -23.851 mm]]) + polygon([[-58 mm, -17.317 mm], [-62.901 mm, -16.01 mm], [-61.594 mm, -21.238 mm], [-58 mm, -23.851 mm]]) }
+  logo_burun = extrude(logo_burun_sk, 0.7 mm)
+  color logo_burun "#0f5a6b"
+  sketch yazi_sk on yz_arka { o = text("KURT 1625", height: 17 mm, font: bold, at: [28 mm, 6 mm], align: center) + text("Tasarım: Selçuk Dikici", height: 6 mm, font: sans, at: [28 mm, -12 mm], align: center) + text("SİLAHSIZDIR", height: 7 mm, font: sans, at: [28 mm, -26 mm], align: center) }
+  yazi = extrude(yazi_sk, 0.5 mm)
+  color yazi "#ffffff"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

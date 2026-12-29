@@ -1,0 +1,14 @@
+partdown 3
+part "Otomatik şarj kontağı" {
+  mass 1.2 kg
+  color "#4a5056"
+  bought
+  designation "Otonom şarj kontağı 48 V 40 A, enerjisiz yaklaşır"
+
+  sketch g1_sk on xy(428 mm) { o = rect(140 mm, 26.8 mm, center: [100 mm, 676.6 mm], corner: 6 mm) }
+  g1 = extrude(g1_sk, 72 mm)
+  sketch g2_sk on xz(-700 mm) { o = repeat(rect(24 mm, 44 mm, corner: 4 mm), at: [[70 mm, 464 mm], [130 mm, 464 mm]]) }
+  g2 = extrude(g2_sk, 10 mm)
+  color g2 "#b87333"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

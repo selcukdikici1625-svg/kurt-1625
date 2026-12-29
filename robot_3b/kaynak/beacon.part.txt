@@ -1,0 +1,14 @@
+partdown 3
+part "Tepe lambası" {
+  mass 0.4 kg
+  color "#f07d1a"
+  bought
+  designation "24 V LED tepe lambası + 95 dB siren, IP65"
+
+  sketch g1_sk on xy(1172 mm) { o = circle(d: 64 mm, center: [110 mm, -490 mm]) }
+  g1 = extrude(g1_sk, 14 mm)
+  color g1 "#4a5056"
+  sketch g2_sk on xy(1186 mm) { o = circle(d: 58 mm, center: [110 mm, -490 mm]) }
+  g2 = extrude(g2_sk, 54 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

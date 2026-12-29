@@ -1,0 +1,3 @@
+#!/usr/bin/python3
+from kurt1625.robot import main
+main()

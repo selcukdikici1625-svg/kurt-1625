@@ -1,0 +1,21 @@
+partdown 3
+part "Katlanır güneş kanadı 120 W" {
+  mass 6.2 kg
+  color "#dfe4e8"
+  bought
+  designation "Karbon sırtlı esnek monokristal PV 470 x 900 mm, 120 W"
+
+  sketch g1_sk on xy(700 mm) { o = rect(468 mm, 900 mm, center: [734 mm, 80 mm], corner: 10 mm) }
+  g1 = extrude(g1_sk, 12 mm)
+  sketch hucre_sk on xy(712 mm) { o = repeat(rect(104 mm, 102 mm, corner: 6 mm), at: grid(center: [733 mm, 80 mm], count: [4, 8], step: [108 mm, 106 mm])) }
+  hucre = extrude(hucre_sk, 0.4 mm)
+  color hucre "#16386b"
+  sketch g3_sk on xz(280 mm) { o = circle(d: 7 mm, center: [492 mm, 710 mm]) + rect(12 mm, 3 mm, center: [498 mm, 710 mm]) }
+  g3 = extrude(g3_sk, 40 mm)
+  sketch g4_sk on xz(-100 mm) { o = circle(d: 7 mm, center: [492 mm, 710 mm]) + rect(12 mm, 3 mm, center: [498 mm, 710 mm]) }
+  g4 = extrude(g4_sk, 40 mm)
+  sketch g5_sk on xz(-480 mm) { o = circle(d: 7 mm, center: [492 mm, 710 mm]) + rect(12 mm, 3 mm, center: [498 mm, 710 mm]) }
+  g5 = extrude(g5_sk, 40 mm)
+  frame fold = place(origin: [492 mm, 0, 710 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

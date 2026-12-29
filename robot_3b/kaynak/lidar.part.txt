@@ -1,0 +1,16 @@
+partdown 3
+part "3B lidar" {
+  mass 0.9 kg
+  color "#4a5056"
+  bought
+  designation "3B lidar 32 kanal, 120 m, 360 derece, IP67"
+
+  sketch g1_sk on xy(1172 mm) { o = circle(d: 84 mm, center: [0 mm, -490 mm]) }
+  g1 = extrude(g1_sk, 18 mm)
+  sketch g2_sk on xy(1190 mm) { o = circle(d: 103 mm, center: [0 mm, -490 mm]) }
+  g2 = extrude(g2_sk, 56 mm)
+  color g2 "#22303c"
+  sketch g3_sk on xy(1246 mm) { o = circle(d: 96 mm, center: [0 mm, -490 mm]) }
+  g3 = extrude(g3_sk, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

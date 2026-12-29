@@ -1,0 +1,22 @@
+partdown 3
+part "Hava istasyonu" {
+  mass 0.5 kg
+  color "#f7f8f8"
+  bought
+  designation "Ultrasonik rüzgâr, yağmur, sıcaklık sensörü, IP66"
+
+  ust = tube(along: [[322 mm, 610 mm, 960 mm], [372 mm, 610 mm, 960 mm], [372 mm, 610 mm, 1075 mm]], d: 20 mm, bend: 25 mm)
+  sketch g1_sk on xy(1086 mm) { o = circle(d: 76 mm, center: [372 mm, 610 mm]) }
+  g1 = extrude(g1_sk, 7 mm)
+  sketch g2_sk on xy(1100 mm) { o = circle(d: 76 mm, center: [372 mm, 610 mm]) }
+  g2 = extrude(g2_sk, 7 mm)
+  sketch g3_sk on xy(1114 mm) { o = circle(d: 76 mm, center: [372 mm, 610 mm]) }
+  g3 = extrude(g3_sk, 7 mm)
+  sketch g4_sk on xy(1128 mm) { o = circle(d: 76 mm, center: [372 mm, 610 mm]) }
+  g4 = extrude(g4_sk, 7 mm)
+  sketch g5_sk on xy(1070 mm) { o = circle(d: 44 mm, center: [372 mm, 610 mm]) }
+  g5 = extrude(g5_sk, 80 mm)
+  sketch g6_sk on xy(1150 mm) { o = circle(d: 80 mm, center: [372 mm, 610 mm]) }
+  g6 = extrude(g6_sk, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

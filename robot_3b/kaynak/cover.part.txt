@@ -1,0 +1,42 @@
+partdown 3
+part "Üst kapak ve kuyu" {
+  material "5083-H111" (density: 2660 kg/m3, modulus: 71 GPa, yield: 125 MPa)
+  color "#e6e9ea"
+  made by laser then bend then weld then coat
+
+  param sac = 4 mm in 3..6 mm "Kapak kalınlığı"
+  sketch plan on xy(600 mm) { p = rect(936 mm, 1314 mm, corner: 6 mm) }
+  lid = extrude(plan, sac)
+  // Pistonun oturduğu açık kuyu; suyu yan tahliye borusundan dışarı akıtır
+  sketch box_sk on xy(474 mm) { b = rect(76 mm, 476 mm, center: [0, 110 mm], corner: 6 mm) }
+  well = extrude(box_sk, 128 mm)
+  sketch in_sk on xy(620 mm) { b = rect(70 mm, 470 mm, center: [0, 110 mm], corner: 4 mm) }
+  well_void = cut(in_sk, depth: 143 mm)
+  sketch ear_sk on yz(17.6 mm) { e = rect(44 mm, 50 mm, center: [300 mm, 497 mm], corner: 8 mm) }
+  ear = extrude(ear_sk, 8 mm)
+  ear_left = mirror(ear, across: yz)
+  frame pin_side = place(origin: [38 mm, 300 mm, 500 mm], z: [1, 0, 0], x: [0, 1, 0])
+  pin_bore = hole(pin_side, at: [0, 0], d: 12.2 mm, depth: 62 mm)
+  pin_access = hole(pin_side, at: [0, 0], d: 22 mm, depth: 3.5 mm)
+  // Çatı menteşesi kulakları
+  sketch hinge_sk on yz(286 mm) { h = slot(from: [505 mm, 600 mm], to: [505 mm, 622 mm], width: 30 mm) & rect(40 mm, 60 mm, center: [505 mm, 632 mm]) }
+  hinge_a = extrude(hinge_sk, 12 mm)
+  hinge_b = extrude(hinge_sk, 12 mm, from: 28 mm)
+  hinges_left = mirror(hinge_a + hinge_b, across: yz)
+  sketch hb_sk on yz(-340 mm) { b = circle(d: 12.2 mm, center: [505 mm, 622 mm]) }
+  hinge_bore = cut(hb_sk, depth: 680 mm, from: -680 mm)
+  // Çatının yattığı lastik takoz ayakları
+  sketch rest_sk on xy(603 mm) { r = repeat(circle(d: 34 mm), at: [[-430 mm, -370 mm], [430 mm, -370 mm]]) }
+  rests = extrude(rest_sk, 41 mm)
+  // Direk ayağı takviyesi
+  sketch mast_sk on xy(603 mm) { m = rect(190 mm, 160 mm, center: [0, -490 mm], corner: 8 mm) }
+  mast_pad = extrude(mast_sk, 9 mm)
+  mast_way = hole(mast_pad.top, at: [0, -490 mm], d: 46 mm)
+  mast_taps = hole(mast_pad.top, at: [[-75 mm, -545 mm], [-75 mm, -435 mm], [75 mm, -545 mm], [75 mm, -435 mm]], thread: "M10", depth: 12 mm)
+  bolt_holes = hole(lid.top, at: [[-452 mm, -600 mm], [-452 mm, -450 mm], [-452 mm, -300 mm], [-452 mm, -150 mm], [-452 mm, 0 mm], [-452 mm, 150 mm], [-452 mm, 300 mm], [-452 mm, 450 mm], [-452 mm, 600 mm], [452 mm, -600 mm], [452 mm, -450 mm], [452 mm, -300 mm], [452 mm, -150 mm], [452 mm, 0 mm], [452 mm, 150 mm], [452 mm, 300 mm], [452 mm, 450 mm], [452 mm, 600 mm], [-330 mm, -638 mm], [-110 mm, -638 mm], [110 mm, -638 mm], [330 mm, -638 mm], [-330 mm, 638 mm], [-110 mm, 638 mm], [110 mm, 638 mm], [330 mm, 638 mm]], d: 6.6 mm)
+  eye_holes = hole(lid.top, at: [[-243 mm, -582 mm], [243 mm, -582 mm], [-243 mm, 582 mm], [243 mm, 582 mm]], d: 13 mm)
+  radio_taps = hole(lid.top, at: [[-392 mm, 580 mm], [-328 mm, 580 mm]], thread: "M5", depth: 4 mm)
+  frame screw_seats = axis(bolt_holes, at: lid.top)
+  frame eye_seats = axis(eye_holes, at: lid.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

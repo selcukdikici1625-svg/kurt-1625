@@ -1,0 +1,60 @@
+partdown 3
+part "Güvenlik PLC ve elektrik panosu" {
+  mass 6.5 kg
+  color "#c3c9ce"
+  bought
+  designation "DIN ray panosu: güvenlik PLC (PL e), 63 A Class T sigorta, B10 kesiciler, 48/24 V ve 48/13,8 V dönüştürücü, kontaktör"
+
+  sketch g1_sk on xy(431 mm) { o = rect(185 mm, 620 mm, center: [-377.5 mm, 0 mm], corner: 6 mm) }
+  g1 = extrude(g1_sk, 4 mm)
+  sketch g2_sk on xy(435 mm) { o = rect(34 mm, 600 mm, center: [-440 mm, 0 mm]) }
+  g2 = extrude(g2_sk, 7 mm)
+  sketch g3_sk on xy(435 mm) { o = rect(34 mm, 600 mm, center: [-340 mm, 0 mm]) }
+  g3 = extrude(g3_sk, 7 mm)
+  sketch g4_sk on xy(442 mm) { o = rect(76 mm, 100 mm, center: [-440 mm, -240 mm], corner: 3 mm) }
+  g4 = extrude(g4_sk, 82 mm)
+  color g4 "#f2c200"
+  sketch g5_sk on xy(442 mm) { o = rect(76 mm, 90 mm, center: [-440 mm, -139 mm], corner: 3 mm) }
+  g5 = extrude(g5_sk, 82 mm)
+  color g5 "#4a5056"
+  sketch g6_sk on xy(442 mm) { o = rect(76 mm, 54 mm, center: [-440 mm, -61 mm], corner: 3 mm) }
+  g6 = extrude(g6_sk, 82 mm)
+  color g6 "#4a5056"
+  sketch g7_sk on xy(442 mm) { o = rect(76 mm, 54 mm, center: [-440 mm, -1 mm], corner: 3 mm) }
+  g7 = extrude(g7_sk, 82 mm)
+  color g7 "#e6e9ea"
+  sketch g8_sk on xy(442 mm) { o = rect(76 mm, 90 mm, center: [-440 mm, 77 mm], corner: 3 mm) }
+  g8 = extrude(g8_sk, 82 mm)
+  color g8 "#4a5056"
+  sketch g9_sk on xy(442 mm) { o = rect(76 mm, 162 mm, center: [-440 mm, 209 mm], corner: 3 mm) }
+  g9 = extrude(g9_sk, 82 mm)
+  color g9 "#c3c9ce"
+  sketch g10_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -273 mm], corner: 2 mm) }
+  g10 = extrude(g10_sk, 64 mm)
+  color g10 "#c3c9ce"
+  sketch g11_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -237 mm], corner: 2 mm) }
+  g11 = extrude(g11_sk, 64 mm)
+  color g11 "#e6e9ea"
+  sketch g12_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -201 mm], corner: 2 mm) }
+  g12 = extrude(g12_sk, 64 mm)
+  color g12 "#c3c9ce"
+  sketch g13_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -165 mm], corner: 2 mm) }
+  g13 = extrude(g13_sk, 64 mm)
+  color g13 "#e6e9ea"
+  sketch g14_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -129 mm], corner: 2 mm) }
+  g14 = extrude(g14_sk, 64 mm)
+  color g14 "#c3c9ce"
+  sketch g15_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -93 mm], corner: 2 mm) }
+  g15 = extrude(g15_sk, 64 mm)
+  color g15 "#e6e9ea"
+  sketch g16_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -57 mm], corner: 2 mm) }
+  g16 = extrude(g16_sk, 64 mm)
+  color g16 "#c3c9ce"
+  sketch g17_sk on xy(442 mm) { o = rect(76 mm, 34 mm, center: [-340 mm, -21 mm], corner: 2 mm) }
+  g17 = extrude(g17_sk, 64 mm)
+  color g17 "#e6e9ea"
+  sketch g18_sk on xy(442 mm) { o = rect(76 mm, 280 mm, center: [-340 mm, 150 mm], corner: 3 mm) }
+  g18 = extrude(g18_sk, 58 mm)
+  color g18 "#4a5056"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "HF anten ayarlayıcı" {
+  mass 2.4 kg
+  color "#0f5a6b"
+  bought
+  designation "Otomatik anten ayarlayıcı 1,8-30 MHz, 125 W, uzun tel/çubuk, IP67"
+
+  sketch g1_sk on xy(440 mm) { o = rect(180 mm, 75.8 mm, center: [390 mm, 707.1 mm], corner: 10 mm) }
+  g1 = extrude(g1_sk, 150 mm)
+  sketch g2_sk on xy(452 mm) { o = rect(160 mm, 6 mm, center: [390 mm, 748 mm], corner: 2.5 mm) }
+  g2 = extrude(g2_sk, 126 mm)
+  color g2 "#e6e9ea"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

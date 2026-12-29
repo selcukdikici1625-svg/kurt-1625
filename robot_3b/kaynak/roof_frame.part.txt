@@ -1,0 +1,29 @@
+partdown 3
+part "Çatı çerçevesi" {
+  material "6061-T6"
+  color "#c3c9ce"
+  made by saw then weld then coat
+  or made by machine, material "6061-T6"
+
+  sketch g1_sk on xy(670 mm) { o = rect(980 mm, 900 mm, center: [0, 80 mm]) - rect(920 mm, 840 mm, center: [0, 80 mm]) }
+  g1 = extrude(g1_sk, 30 mm)
+  sketch g2_sk on xy(670 mm) { o = rect(30 mm, 840 mm, center: [-160 mm, 80 mm]) }
+  g2 = extrude(g2_sk, 30 mm)
+  sketch g3_sk on xy(670 mm) { o = rect(30 mm, 840 mm, center: [160 mm, 80 mm]) }
+  g3 = extrude(g3_sk, 30 mm)
+  sketch g4_sk on xy(670 mm) { o = rect(340 mm, 40 mm, center: [0 mm, 40 mm]) }
+  g4 = extrude(g4_sk, 30 mm)
+  sketch g5_sk on yz(301 mm) { o = polygon([[480 mm, 670 mm], [530 mm, 670 mm], [521 mm, 614 mm], [505 mm, 607 mm], [489 mm, 614 mm]]) - circle(d: 12.2 mm, center: [505 mm, 622 mm]) }
+  g5 = extrude(g5_sk, 12 mm)
+  sketch g6_sk on yz(-313 mm) { o = polygon([[480 mm, 670 mm], [530 mm, 670 mm], [521 mm, 614 mm], [505 mm, 607 mm], [489 mm, 614 mm]]) - circle(d: 12.2 mm, center: [505 mm, 622 mm]) }
+  g6 = extrude(g6_sk, 12 mm)
+  sketch g7_sk on yz(-18 mm) { o = polygon([[5 mm, 672 mm], [75 mm, 672 mm], [52 mm, 638 mm], [28 mm, 638 mm]]) - circle(d: 12.2 mm, center: [40 mm, 650 mm]) }
+  g7 = extrude(g7_sk, 8 mm)
+  sketch g8_sk on yz(10 mm) { o = polygon([[5 mm, 672 mm], [75 mm, 672 mm], [52 mm, 638 mm], [28 mm, 638 mm]]) - circle(d: 12.2 mm, center: [40 mm, 650 mm]) }
+  g8 = extrude(g8_sk, 8 mm)
+  frame tilt = place(origin: [0, 505 mm, 622 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame pin_f = place(origin: [0, 40 mm, 650 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame fold_r = place(origin: [492 mm, 0, 710 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame fold_l = place(origin: [-492 mm, 0, 710 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

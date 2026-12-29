@@ -1,0 +1,14 @@
+partdown 3
+part "Orta güneş paneli 160 W" {
+  mass 9.5 kg
+  color "#dfe4e8"
+  bought
+  designation "Cam-cam monokristal PV 980 x 900 mm, 160 W, 5 mm emniyet camı"
+
+  sketch g1_sk on xy(700 mm) { o = rect(960 mm, 900 mm, center: [0 mm, 80 mm], corner: 8 mm) }
+  g1 = extrude(g1_sk, 6 mm)
+  sketch hucre_sk on xy(706 mm) { o = repeat(rect(104 mm, 102 mm, corner: 6 mm), at: grid(center: [0 mm, 80 mm], count: [8, 8], step: [108 mm, 106 mm])) }
+  hucre = extrude(hucre_sk, 0.4 mm)
+  color hucre "#16386b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

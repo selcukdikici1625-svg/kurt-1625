@@ -1,0 +1,14 @@
+partdown 3
+part "Teker mili Ø20" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#a9b0b6"
+  made by turn then thread
+
+  sketch disc on yz { disc = circle(d: 20 mm) }
+  rod = extrude(disc, 163 mm, both: true)
+  tap_right = hole(rod.end, at: [0, 0], thread: "M8", depth: 20 mm)
+  tap_left = hole(rod.start, at: [0, 0], thread: "M8", depth: 20 mm)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame right = place(origin: [81.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame left = place(origin: [-81.5 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

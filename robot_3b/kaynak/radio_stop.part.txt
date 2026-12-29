@@ -1,0 +1,14 @@
+partdown 3
+part "Kablosuz stop ve kumanda alıcısı" {
+  mass 0.5 kg
+  color "#f2c200"
+  bought
+  designation "868 MHz kumanda alıcısı, 2 NC güvenlik rölesi, PL e, sinyal kesilince 0,5 s içinde açar"
+
+  sketch g1_sk on xy(604 mm) { o = rect(80 mm, 75 mm, center: [-390 mm, 602.5 mm], corner: 8 mm) }
+  g1 = extrude(g1_sk, 46 mm)
+  sketch g2_sk on xy(650 mm) { o = circle(d: 12 mm, center: [-390 mm, 600 mm]) }
+  g2 = extrude(g2_sk, 1.5 mm)
+  color g2 "#2fae5f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

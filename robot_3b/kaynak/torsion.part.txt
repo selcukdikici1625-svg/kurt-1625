@@ -1,0 +1,20 @@
+partdown 3
+part "Kauçuk burulma yayı ve bogi mili" {
+  mass 1.1 kg
+  color "#565d63"
+  bought
+  designation "Kauçuk-metal burulma elemanı Ø58x28, Ø20 milli, 60 Shore A"
+
+  // Bogiyi yaylandırır ve darbeyi söndürür
+  sketch rod_sk on yz(-26 mm) { r = circle(d: 20 mm) }
+  rod = extrude(rod_sk, 60 mm)
+  sketch cup_sk on yz(18.2 mm) { c = circle(d: 58 mm) }
+  cup = extrude(cup_sk, 28 mm)
+  rim = fillet(edges(cup.end, cup.sides), 4 mm)
+  sketch nut_sk on yz(-26 mm) { n = ngon(6, across: 30 mm) }
+  nut = extrude(nut_sk, 7.6 mm)
+  sketch cap_sk on cup.end { c = circle(d: 30 mm) }
+  cap = extrude(cap_sk, 1.5 mm)
+  color cap.right "#f2c200"
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

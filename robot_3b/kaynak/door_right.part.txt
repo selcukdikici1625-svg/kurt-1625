@@ -1,0 +1,47 @@
+partdown 3
+part "Sağ servis kapağı" {
+  material "5083-H111" (density: 2660 kg/m3, modulus: 71 GPa, yield: 125 MPa)
+  color "#0f5a6b"
+  made by laser then weld then coat
+  or made by cnc_router, material "HDPE" (density: 960 kg/m3)
+
+  // Arkasında endüstriyel bilgisayar ve telsiz bölmesi var
+  sketch panel_sk on yz(500.2 mm) { p = rect(690 mm, 105 mm, center: [0, 511.5 mm], corner: 12 mm) }
+  panel = extrude(panel_sk, 4 mm)
+  sketch tube_sk on xz(345 mm) { t = circle(d: 10 mm, center: [506 mm, 569 mm]) + polygon([[500.2 mm, 556 mm], [504.2 mm, 556 mm], [509 mm, 566 mm], [503 mm, 566 mm]]) }
+  hinge_tube = extrude(tube_sk, 690 mm, down: true)
+  sketch pin_sk on xz(364 mm) { t = circle(d: 5 mm, center: [506 mm, 569 mm]) }
+  hinge_pin = extrude(pin_sk, 728 mm, down: true)
+  sketch name_sk on panel.right { words = text("KURT 1625", height: 62 mm, font: bold, at: [0, 481 mm], align: center) }
+  words = extrude(name_sk, 0.8 mm)
+  color words.right "#ffffff"
+  // Kurt logosu
+  sketch logo_kulak_ve_yuz_sk on yz(508.2 mm) { o = polygon([[-245 mm, 538.53 mm], [-236.683 mm, 541.856 mm], [-230.861 mm, 540.193 mm], [-220.881 mm, 555.995 mm], [-217.554 mm, 534.371 mm], [-211.733 mm, 518.569 mm], [-214.228 mm, 509.421 mm], [-209.238 mm, 503.599 mm], [-219.218 mm, 500.272 mm], [-224.208 mm, 491.955 mm], [-232.525 mm, 486.965 mm], [-236.683 mm, 476.153 mm], [-245 mm, 471.995 mm]]) + polygon([[-245 mm, 538.53 mm], [-253.317 mm, 541.856 mm], [-259.139 mm, 540.193 mm], [-269.119 mm, 555.995 mm], [-272.446 mm, 534.371 mm], [-278.267 mm, 518.569 mm], [-275.772 mm, 509.421 mm], [-280.762 mm, 503.599 mm], [-270.782 mm, 500.272 mm], [-265.792 mm, 491.955 mm], [-257.475 mm, 486.965 mm], [-253.317 mm, 476.153 mm], [-245 mm, 471.995 mm]]) }
+  logo_kulak_ve_yuz = extrude(logo_kulak_ve_yuz_sk, 0.5 mm)
+  color logo_kulak_ve_yuz "#ffffff"
+  sketch logo_kulak_ic_sk on yz(508.2 mm) { o = polygon([[-227.535 mm, 538.53 mm], [-221.713 mm, 548.51 mm], [-220.05 mm, 533.54 mm], [-224.208 mm, 531.876 mm]]) + polygon([[-262.465 mm, 538.53 mm], [-268.287 mm, 548.51 mm], [-269.95 mm, 533.54 mm], [-265.792 mm, 531.876 mm]]) }
+  logo_kulak_ic = extrude(logo_kulak_ic_sk, 0.8 mm)
+  color logo_kulak_ic "#f2c200"
+  sketch logo_kas_sk on yz(508.2 mm) { o = polygon([[-240.842 mm, 525.223 mm], [-226.703 mm, 528.55 mm], [-219.218 mm, 520.233 mm], [-221.713 mm, 516.074 mm], [-230.03 mm, 519.401 mm], [-240.01 mm, 514.411 mm]]) + polygon([[-249.158 mm, 525.223 mm], [-263.297 mm, 528.55 mm], [-270.782 mm, 520.233 mm], [-268.287 mm, 516.074 mm], [-259.97 mm, 519.401 mm], [-249.99 mm, 514.411 mm]]) }
+  logo_kas = extrude(logo_kas_sk, 0.8 mm)
+  color logo_kas "#0f5a6b"
+  sketch logo_goz_sk on yz(508.2 mm) { o = polygon([[-235.851 mm, 513.579 mm], [-225.04 mm, 516.906 mm], [-228.366 mm, 511.084 mm], [-233.356 mm, 510.252 mm]]) + polygon([[-254.149 mm, 513.579 mm], [-264.96 mm, 516.906 mm], [-261.634 mm, 511.084 mm], [-256.644 mm, 510.252 mm]]) }
+  logo_goz = extrude(logo_goz_sk, 0.8 mm)
+  color logo_goz "#f2c200"
+  sketch logo_yanak_sk on yz(508.2 mm) { o = polygon([[-237.515 mm, 507.757 mm], [-228.366 mm, 506.926 mm], [-220.05 mm, 503.599 mm], [-225.871 mm, 497.777 mm], [-232.525 mm, 493.619 mm], [-237.515 mm, 500.272 mm]]) + polygon([[-252.485 mm, 507.757 mm], [-261.634 mm, 506.926 mm], [-269.95 mm, 503.599 mm], [-264.129 mm, 497.777 mm], [-257.475 mm, 493.619 mm], [-252.485 mm, 500.272 mm]]) }
+  logo_yanak = extrude(logo_yanak_sk, 0.8 mm)
+  color logo_yanak "#0f5a6b"
+  sketch logo_burun_sirt_sk on yz(508.2 mm) { o = polygon([[-245 mm, 531.045 mm], [-242.089 mm, 523.559 mm], [-241.257 mm, 510.252 mm], [-239.178 mm, 496.114 mm], [-245 mm, 493.619 mm]]) + polygon([[-245 mm, 531.045 mm], [-247.911 mm, 523.559 mm], [-248.743 mm, 510.252 mm], [-250.822 mm, 496.114 mm], [-245 mm, 493.619 mm]]) }
+  logo_burun_sirt = extrude(logo_burun_sirt_sk, 0.8 mm)
+  color logo_burun_sirt "#0f5a6b"
+  sketch logo_burun_sk on yz(508.2 mm) { o = polygon([[-245 mm, 489.46 mm], [-238.762 mm, 491.124 mm], [-240.426 mm, 484.47 mm], [-245 mm, 481.144 mm]]) + polygon([[-245 mm, 489.46 mm], [-251.238 mm, 491.124 mm], [-249.574 mm, 484.47 mm], [-245 mm, 481.144 mm]]) }
+  logo_burun = extrude(logo_burun_sk, 0.8 mm)
+  color logo_burun "#0f5a6b"
+  // Çeyrek tur kilitler
+  sketch latch_sk on panel.right { l = repeat(circle(d: 24 mm), at: [[-318 mm, 490 mm], [318 mm, 490 mm]]) }
+  latches = extrude(latch_sk, 6 mm)
+  color latches.right "#f2c200"
+  color latches.sides "#f2c200"
+  frame hinge = place(origin: [506 mm, 0, 569 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

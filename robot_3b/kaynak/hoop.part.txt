@@ -1,0 +1,17 @@
+partdown 3
+part "Arka koruma çemberi" {
+  material "6061-T6"
+  color "#e6e9ea"
+  made by bend then weld then coat
+  or made by saw then weld, material "6061-T6"
+
+  // why: direkle birlikte robotun sırt üstü dengede kalmasını zorlaştırır, yana yatırır
+  ark = tube(along: [[-300 mm, 600 mm, 605 mm], [-300 mm, 610 mm, 1020 mm], [-90 mm, 610 mm, 1200 mm], [90 mm, 610 mm, 1200 mm], [300 mm, 610 mm, 1020 mm], [300 mm, 600 mm, 605 mm]], d: 38 mm, wall: 4 mm, bend: 90 mm)
+  sketch g1_sk on xy(604.2 mm) { o = rect(44 mm, 68 mm, center: [300 mm, 594 mm], corner: 6 mm) }
+  g1 = extrude(g1_sk, 7.8 mm)
+  sketch g2_sk on xy(604.2 mm) { o = rect(44 mm, 68 mm, center: [-300 mm, 594 mm], corner: 6 mm) }
+  g2 = extrude(g2_sk, 7.8 mm)
+  sketch g3_sk on xy(1184 mm) { o = rect(80 mm, 80 mm, center: [0 mm, 610 mm], corner: 8 mm) }
+  g3 = extrude(g3_sk, 38 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

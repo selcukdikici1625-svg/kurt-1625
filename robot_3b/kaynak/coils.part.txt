@@ -1,0 +1,11 @@
+partdown 3
+part "Metal dedektör bobinleri" {
+  mass 0.6 kg
+  color "#b87333"
+  bought
+  designation "Darbe endüksiyonlu bobin Ø200 mm"
+
+  sketch g1_sk on xy(50 mm) { o = circle(d: 200 mm, center: [0, -1010 mm]) - circle(d: 176 mm, center: [0, -1010 mm]) }
+  g1 = extrude(g1_sk, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

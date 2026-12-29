@@ -1,0 +1,3 @@
+#!/usr/bin/python3
+from kurt1625.alici import main
+main()

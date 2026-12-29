@@ -1,0 +1,29 @@
+partdown 3
+part "Metalsiz tarama kolu" {
+  material "GFRP" (density: 1900 kg/m3)
+  color "#e6e9ea"
+  made by layup
+  or made by machine, material "GFRP"
+
+  // why: metal kol mayın dedektörünü köreltir
+  sketch g1_sk on yz(-184 mm) { o = circle(d: 48 mm, center: [-668 mm, 322 mm]) }
+  g1 = extrude(g1_sk, 38 mm)
+  boru_a = tube(along: [[-165 mm, -676 mm, 322 mm], [-165 mm, -760 mm, 300 mm], [-165 mm, -940 mm, 130 mm], [-165 mm, -1010 mm, 122 mm]], d: 36 mm, bend: 60 mm)
+  sketch g2_sk on xy(88.4 mm) { o = rect(90 mm, 90 mm, center: [-165 mm, -1005 mm], corner: 8 mm) }
+  g2 = extrude(g2_sk, 11.6 mm)
+  sketch g3_sk on xy(100 mm) { o = rect(24 mm, 30 mm, center: [-165 mm, -1005 mm]) }
+  g3 = extrude(g3_sk, 20 mm)
+  sketch g4_sk on yz(146 mm) { o = circle(d: 48 mm, center: [-668 mm, 322 mm]) }
+  g4 = extrude(g4_sk, 38 mm)
+  boru_b = tube(along: [[165 mm, -676 mm, 322 mm], [165 mm, -760 mm, 300 mm], [165 mm, -940 mm, 130 mm], [165 mm, -1010 mm, 122 mm]], d: 36 mm, bend: 60 mm)
+  sketch g5_sk on xy(88.4 mm) { o = rect(90 mm, 90 mm, center: [165 mm, -1005 mm], corner: 8 mm) }
+  g5 = extrude(g5_sk, 11.6 mm)
+  sketch g6_sk on xy(100 mm) { o = rect(24 mm, 30 mm, center: [165 mm, -1005 mm]) }
+  g6 = extrude(g6_sk, 20 mm)
+  kopru = tube(along: [[-165 mm, -800 mm, 262.2 mm], [165 mm, -800 mm, 262.2 mm]], d: 30 mm)
+  frame pivot = place(origin: [0, -668 mm, 322 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame ft = place(origin: [0, 0, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  foot = hole(ft, at: [[-197 mm, -1038 mm], [-197 mm, -972 mm], [-133 mm, -1038 mm], [-133 mm, -972 mm], [133 mm, -1038 mm], [133 mm, -972 mm], [197 mm, -1038 mm], [197 mm, -972 mm]], d: 8.6 mm, depth: 12 mm)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

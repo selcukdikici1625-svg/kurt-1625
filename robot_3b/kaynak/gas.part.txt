@@ -1,0 +1,14 @@
+partdown 3
+part "Gaz ve parçacık örnekleyici" {
+  mass 1.1 kg
+  color "#0f5a6b"
+  bought
+  designation "PID + elektrokimyasal gaz + aerosol sayacı, pompalı, IP54"
+
+  sketch g1_sk on xy(89 mm) { o = rect(100 mm, 100 mm, center: [280 mm, -1010 mm], corner: 10 mm) }
+  g1 = extrude(g1_sk, 76 mm)
+  sketch g2_sk on xz(1060 mm) { o = repeat(circle(d: 9 mm), at: grid(center: [280 mm, 128 mm], count: [4, 3], step: [20 mm, 18 mm])) }
+  g2 = extrude(g2_sk, 2 mm)
+  color g2 "#4a5056"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

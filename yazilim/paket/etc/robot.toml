@@ -1,0 +1,37 @@
+# KURT 1625 robot ayarları
+[robot]
+no = 1                                   # 1-255, her robotta farklı
+anahtar = "/etc/kurt1625/anahtar/1.key"  # kurt-anahtar 1
+veri = "/var/lib/kurt1625"
+# baslangic = [39.000000, 35.000000]     # sahadaki sıfır noktası (enlem, boylam); hedefler buna göre metreye çevrilir
+
+[olcum]
+adim_m = 10       # bu kadar yolda bir ölçüm
+adim_s = 30       # dururken en geç bu kadar saniyede bir
+en_gec_s = 600    # çerçeve dolmasa da bu sürede yollanır; şüpheli nokta hemen gider
+
+[telsiz]
+etkin = false             # izinler tamamlanınca true yapın
+izin_belgesi = ""         # frekans ve kripto izin belgesi numarası; boşken verici açılmaz
+frekanslar_khz = []       # yalnız size tahsis edilen frekanslar
+guc_w = 50
+en_cok_guc_w = 0          # izin belgenizdeki üst sınır
+telsiz_tam_guc_w = 100
+tekrar = 2                # aynı çerçeve kaç frekansta yinelensin
+hamlib_model = 1          # rigctl -l listesinden; 1 = sahte telsiz
+seri_port = "/dev/ttyUSB0"
+ses_aygiti = "default"
+ses_seviyesi = 0.5
+komut_dinle = false       # HF'den DUR, DEVAM ve hedef komutu dinle
+
+[yedek]
+url = ""                  # 4G veya uydu yedeği: https://alici.ornek.org/api/cerceve
+
+[surus]
+etkin = false             # devreye alma denetimi (docs/ILK_KURULUM.md) bitince true yapın
+en_hiz = 0.8              # m/s
+otomatik_dogrulma = true  # devrilince 10 s siren çalıp kendini doğrultur; false ise telsizden izin bekler
+io_port = "/dev/ttyS1"    # KURT-IO kartı, RS-485
+telsiz_port = "/dev/ttyUSB1"
+telsiz_hiz = 57600
+can = "can0"

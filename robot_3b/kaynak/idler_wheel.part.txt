@@ -1,0 +1,13 @@
+partdown 3
+part "Gergi tekeri Ø220" {
+  material "PA6" (density: 1140 kg/m3)
+  color "#8f979e"
+  bought
+  designation "PU kaplı döküm teker Ø220x60, 2 adet 6004-2RS rulmanlı"
+
+  sketch half on xy { half = polygon([[20 mm, 10 mm], [20 mm, 94 mm], [23 mm, 107 mm], [26 mm, 110 mm], [77 mm, 110 mm], [80 mm, 107 mm], [80 mm, 98 mm], [58 mm, 93 mm], [58 mm, 30 mm], [80 mm, 26 mm], [80 mm, 10 mm]]) }
+  wheel = revolve(half, axis: x)
+  sketch window_sk on yz(20 mm) { w = repeat(circle(d: 34 mm), at: ring(center: [0, 0], d: 124 mm, count: 6)) }
+  windows = cut(window_sk, depth: 60 mm, from: -50 mm)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

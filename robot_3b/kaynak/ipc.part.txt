@@ -1,0 +1,15 @@
+partdown 3
+part "Endüstriyel bilgisayar (Debian)" {
+  mass 1.3 kg
+  color "#4a5056"
+  bought
+  designation "Fansız endüstriyel PC, Atom x6425E, 9-48 V DC, -40..70 C, 2x GbE, 4x COM, CAN, TPM 2.0, SPI flashta kalıcı BIOS şifresi"
+
+  sketch g1_sk on xy(431 mm) { o = rect(123 mm, 232 mm, center: [391.5 mm, -90 mm], corner: 6 mm) }
+  g1 = extrude(g1_sk, 4 mm)
+  sketch g2_sk on xy(434.8 mm) { o = rect(123 mm, 180 mm, center: [391.5 mm, -90 mm], corner: 4 mm) }
+  g2 = extrude(g2_sk, 35.2 mm)
+  sketch kanat_sk on xy(470 mm) { o = repeat(rect(5 mm, 172 mm), at: [[338 mm, -90 mm], [348.7 mm, -90 mm], [359.4 mm, -90 mm], [370.1 mm, -90 mm], [380.8 mm, -90 mm], [391.5 mm, -90 mm], [402.2 mm, -90 mm], [412.9 mm, -90 mm], [423.6 mm, -90 mm], [434.3 mm, -90 mm], [445 mm, -90 mm]]) }
+  kanat = extrude(kanat_sk, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

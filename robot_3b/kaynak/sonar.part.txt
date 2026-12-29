@@ -1,0 +1,16 @@
+partdown 3
+part "Ultrasonik sensör" {
+  mass 0.12 kg
+  color "#4a5056"
+  bought
+  designation "Ultrasonik mesafe sensörü M30, 0,2-4 m, IP67"
+
+  sketch g1_sk on xy(-30 mm) { o = circle(d: 26 mm) }
+  g1 = extrude(g1_sk, 30 mm)
+  sketch g2_sk on xy { o = circle(d: 40 mm) }
+  g2 = extrude(g2_sk, 10 mm)
+  sketch g3_sk on xy(10 mm) { o = circle(d: 28 mm) }
+  g3 = extrude(g3_sk, 2 mm)
+  color g3 "#f2c200"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

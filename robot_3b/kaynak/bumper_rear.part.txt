@@ -1,0 +1,11 @@
+partdown 3
+part "Arka temas tamponu" {
+  mass 1.4 kg
+  color "#f2c200"
+  bought
+  designation "Basınca duyarlı güvenlik tamponu 60 mm derin, 960 mm, 2 NC, PL d"
+
+  sketch g1_sk on xy(310 mm) { o = rect(960 mm, 60 mm, center: [0 mm, 830 mm], corner: 12 mm) }
+  g1 = extrude(g1_sk, 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

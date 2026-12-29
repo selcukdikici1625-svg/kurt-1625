@@ -1,0 +1,25 @@
+[Unit]
+Description=KURT 1625 gama dedektörü (%i)
+After=kurt-robot.service
+Requires=kurt-robot.service
+[Service]
+Type=exec
+User=kurt1625
+Group=kurt1625
+SupplementaryGroups=dialout
+ExecStart=/usr/bin/kurt-gama /dev/%i
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryDenyWriteExecute=yes
+UMask=0027
+
+
+[Install]
+WantedBy=multi-user.target

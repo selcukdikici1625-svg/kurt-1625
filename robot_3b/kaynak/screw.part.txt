@@ -1,0 +1,17 @@
+partdown 3
+part "Bombe başlı vida" {
+  material "304 stainless"
+  color "#c3c9ce"
+  bought
+  designation "ISO 7380 M{d:mm} x {boy:mm}"
+
+  param d = 6 mm in 4..12 mm "Çap"
+  param boy = 14 mm in 6..40 mm "Boy"
+  sketch head_plan on xy { head = circle(d: d * 1.75) }
+  head = extrude(head_plan, d * 0.55)
+  rim = fillet(edges(head.top, head.sides), d * 0.3)
+  socket = hole(head.top, at: [0, 0], d: d * 0.6, depth: d * 0.3)
+  sketch shank_sk on xy { s = circle(d: d) }
+  shank = extrude(shank_sk, boy, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

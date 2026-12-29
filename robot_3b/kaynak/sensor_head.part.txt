@@ -1,0 +1,19 @@
+partdown 3
+part "Zemin tarama teknesi" {
+  material "HDPE" (density: 960 kg/m3)
+  color "#e6e9ea"
+  made by cnc_router
+  or made by print(process: "SLS"), material "PA12"
+
+  sketch tekne_sk on xy(40 mm) { o = rect(1080 mm, 250 mm, center: [0, -1010 mm], corner: 40 mm) }
+  tekne = extrude(tekne_sk, 42 mm)
+  ic_kenar = shell(open: tekne.end, wall: 9 mm)
+  sketch g2_sk on xy(48 mm) { o = rect(90 mm, 90 mm, center: [-165 mm, -1005 mm], corner: 8 mm) }
+  g2 = extrude(g2_sk, 34 mm)
+  sketch g3_sk on xy(48 mm) { o = rect(90 mm, 90 mm, center: [165 mm, -1005 mm], corner: 8 mm) }
+  g3 = extrude(g3_sk, 34 mm)
+  frame c0 = place(origin: [-390 mm, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame c2 = place(origin: [390 mm, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Cer dişlisi" {
+  material "6061-T6"
+  color "#a9b0b6"
+  made by laser then turn then weld
+  or made by laser then turn then weld, material "1045 steel" (density: 7850 kg/m3)
+
+  // İki disk ve aralarındaki pimler paletin kılavuz dişlerini iter
+  sketch disc_a on yz(14 mm) { outline = circle(d: 219 mm) - repeat(circle(d: 38 mm), at: ring(center: [0, 0], d: 126 mm, count: 6)) }
+  disc_out = extrude(disc_a, 10 mm)
+  sketch disc_b on yz(-24 mm) { outline = circle(d: 219 mm) - repeat(circle(d: 38 mm), at: ring(center: [0, 0], d: 126 mm, count: 6)) }
+  disc_in = extrude(disc_b, 10 mm)
+  sketch pin_plan on yz(-15 mm) { pins = repeat(circle(d: 15 mm), at: ring(center: [0, 0], d: 186 mm, count: 11, start: -34.813 deg)) }
+  pins = extrude(pin_plan, 30 mm)
+  sketch hub_plan on yz(-80 mm) { hub = circle(d: 64 mm) }
+  hub = extrude(hub_plan, 110 mm)
+  sketch bore_plan on yz(-80 mm) { bore = circle(d: 35 mm) + rect(10 mm, 9 mm, center: [0, 16 mm]) }
+  bore = cut(bore_plan)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame cap = place(origin: [30 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+# KURT 1625 alıcı istasyonu ayarları
+[istasyon]
+adres = "127.0.0.1"       # internete açmak için önüne HTTPS veren bir ters vekil koyun
+port = 8162
+veritabani = "/var/lib/kurt1625/alici.db"
+yedek_kanal = true
+
+[anahtarlar]              # robot no = anahtar dosyası
+# 1 = "/etc/kurt1625/anahtar/1.key"
+
+[hf]                      # her alıcı telsizin ses aygıtı; frekans başına bir alıcı önerilir
+# gunduz = "hw:1,0"
+# gece = "hw:2,0"

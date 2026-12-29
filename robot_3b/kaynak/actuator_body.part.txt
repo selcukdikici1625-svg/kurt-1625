@@ -1,0 +1,15 @@
+partdown 3
+part "Panel kaldırma pistonu gövdesi" {
+  mass 1.6 kg
+  color "#4a5056"
+  bought
+  designation "24 V lineer aktüatör 1500 N, strok 200 mm, kendinden kilitli, IP66"
+
+  sketch eye_plan on yz(-10 mm) { eye = slot(from: [0, 0], to: [0, 30 mm], width: 22 mm) - circle(d: 10.2 mm) }
+  eye = extrude(eye_plan, 20 mm)
+  sketch housing_sk on xy(16 mm) { h = rect(34 mm, 34 mm, corner: 6 mm) }
+  housing = extrude(housing_sk, 226 mm)
+  bore = hole(housing.top, at: [0, 0], d: 20.4 mm, depth: 215 mm)
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame out = place(origin: [0, 0, 242 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

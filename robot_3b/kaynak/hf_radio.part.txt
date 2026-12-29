@@ -1,0 +1,19 @@
+partdown 3
+part "HF telsiz 100 W" {
+  mass 3.2 kg
+  color "#4a5056"
+  bought
+  designation "HF alıcı-verici 1,6-30 MHz, 100 W, SSB veri kipi, Hamlib uyumlu, 13,8 V"
+
+  sketch g1_sk on xy(431 mm) { o = rect(195 mm, 285 mm, center: [372.5 mm, 187.5 mm], corner: 4 mm) }
+  g1 = extrude(g1_sk, 5 mm)
+  sketch g2_sk on xy(435 mm) { o = rect(170 mm, 260 mm, center: [375 mm, 185 mm], corner: 6 mm) }
+  g2 = extrude(g2_sk, 85 mm)
+  sketch g3_sk on xz(-55 mm) { o = rect(150 mm, 66 mm, center: [375 mm, 478 mm], corner: 4 mm) }
+  g3 = extrude(g3_sk, 3 mm)
+  color g3 "#22303c"
+  sketch g4_sk on xz(-60 mm) { o = circle(d: 22 mm, center: [430 mm, 478 mm]) }
+  g4 = extrude(g4_sk, 8 mm)
+  color g4 "#f2c200"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

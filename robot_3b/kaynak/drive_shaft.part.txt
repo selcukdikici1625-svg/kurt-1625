@@ -1,0 +1,14 @@
+partdown 3
+part "Cer mili Ø35" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#a9b0b6"
+  bought
+  designation "Ø35 h6 x 278 mm, 10x8 kamalı, iki ucu M8"
+
+  sketch rod_sk on yz(-248 mm) { r = circle(d: 35 mm) }
+  rod = extrude(rod_sk, 277 mm)
+  sketch key_sk on yz(-78 mm) { k = rect(10 mm, 8 mm, center: [0, 16 mm]) }
+  key = extrude(key_sk, 100 mm)
+  cap_tap = hole(rod.end, at: [0, 0], thread: "M8", depth: 20 mm)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

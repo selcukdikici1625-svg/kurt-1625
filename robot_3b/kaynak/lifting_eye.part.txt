@@ -1,0 +1,14 @@
+partdown 3
+part "Kaldırma halkası M12" {
+  material "1018 steel"
+  color "#a9b0b6"
+  bought
+  designation "DIN 580 M12 x 20 kaldırma mapası, düz çekişte 340 kg, 45 derecede 240 kg"
+
+  sketch collar_sk on xy { c = circle(d: 25 mm) }
+  collar = extrude(collar_sk, 8 mm)
+  ring = tube(along: spline([[0, 17 mm, 26 mm], [0, 12.02 mm, 38.02 mm], [0, 0, 43 mm], [0, -12.02 mm, 38.02 mm], [0, -17 mm, 26 mm], [0, -12.02 mm, 13.98 mm], [0, 0, 9 mm], [0, 12.02 mm, 13.98 mm], [0, 17 mm, 26 mm]]), d: 9 mm)
+  sketch shank_sk on xy { s = circle(d: 12 mm) }
+  shank = extrude(shank_sk, 20 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

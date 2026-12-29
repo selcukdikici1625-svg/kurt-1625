@@ -1,0 +1,24 @@
+partdown 3
+part "Sensör direği" {
+  material "6061-T6"
+  color "#e6e9ea"
+  made by saw then weld then coat
+  or made by machine, material "6061-T6"
+
+  sketch g1_sk on xy(612 mm) { o = rect(180 mm, 150 mm, center: [0, -490 mm], corner: 10 mm) }
+  g1 = extrude(g1_sk, 10 mm)
+  sketch g2_sk on xy(622 mm) { o = circle(d: 60 mm, center: [0, -490 mm]) - circle(d: 48 mm, center: [0, -490 mm]) }
+  g2 = extrude(g2_sk, 538 mm)
+  sketch g3_sk on xz(486 mm) { o = polygon([[28 mm, 622 mm], [82 mm, 622 mm], [82 mm, 630 mm], [34 mm, 740 mm], [28 mm, 740 mm]]) }
+  g3 = extrude(g3_sk, 8 mm)
+  sketch g4_sk on xz(486 mm) { o = polygon([[-28 mm, 622 mm], [-82 mm, 622 mm], [-82 mm, 630 mm], [-34 mm, 740 mm], [-28 mm, 740 mm]]) }
+  g4 = extrude(g4_sk, 8 mm)
+  sketch g5_sk on xy(1158 mm) { o = rect(380 mm, 50 mm, center: [0 mm, -490 mm], corner: 8 mm) }
+  g5 = extrude(g5_sk, 14 mm)
+  sketch g6_sk on xy(952 mm) { o = rect(120 mm, 13.5 mm, center: [0 mm, -518.75 mm], corner: 4 mm) }
+  g6 = extrude(g6_sk, 96 mm)
+  frame ft = place(origin: [0, 0, 622 mm], z: [0, 0, 1], x: [1, 0, 0])
+  foot = hole(ft, at: [[-75 mm, -545 mm], [-75 mm, -435 mm], [75 mm, -545 mm], [75 mm, -435 mm]], d: 11 mm, depth: 10 mm)
+  frame seats = axis(foot, at: g1.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Bogi kolu" {
+  material "6061-T6"
+  color "#f2c200"
+  made by laser then weld then machine then coat
+  or made by machine, material "7075-T6"
+
+  // İki tekeri taşıyan salıncak: biri taşa çıkınca öbürü yerde kalır
+  sketch cheek_sk on yz(10 mm) { c = round(slot(from: [0, 0], to: [-80 mm, -104 mm], width: 62 mm, end_width: 46 mm) + slot(from: [0, 0], to: [80 mm, -104 mm], width: 62 mm, end_width: 46 mm), 10 mm) - circle(d: 20.2 mm) }
+  cheek_out = extrude(cheek_sk, 8 mm)
+  cheek_in = mirror(cheek_out, across: yz)
+  // Yanakları birleştiren göbek boruları kılavuz dişlerin üstünde kalır
+  sketch sleeve_sk on yz(-11 mm) { s = repeat(circle(d: 38 mm), at: [[-80 mm, -104 mm], [80 mm, -104 mm]]) }
+  sleeves = extrude(sleeve_sk, 22 mm)
+  sketch bore_sk on yz(-20 mm) { b = repeat(circle(d: 20.1 mm), at: [[-80 mm, -104 mm], [80 mm, -104 mm]]) }
+  bores = cut(bore_sk)
+  frame ax = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle_a = place(origin: [0, -80 mm, -104 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle_b = place(origin: [0, 80 mm, -104 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

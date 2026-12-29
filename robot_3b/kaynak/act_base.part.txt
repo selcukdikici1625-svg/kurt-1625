@@ -1,0 +1,25 @@
+partdown 3
+part "Piston arka yatağı" {
+  material "5083-H111" (density: 2660 kg/m3, modulus: 71 GPa, yield: 125 MPa)
+  color "#e6e9ea"
+  made by laser then weld
+  or made by machine, material "6061-T6"
+
+  sketch g1_sk on xy(424 mm) { o = rect(36 mm, 8 mm, center: [-60 mm, -34 mm]) }
+  g1 = extrude(g1_sk, 74 mm)
+  sketch g2_sk on xy(424 mm) { o = rect(36 mm, 8 mm, center: [60 mm, -34 mm]) }
+  g2 = extrude(g2_sk, 74 mm)
+  sketch g3_sk on xy(424 mm) { o = rect(36 mm, 8 mm, center: [-60 mm, 34 mm]) }
+  g3 = extrude(g3_sk, 74 mm)
+  sketch g4_sk on xy(424 mm) { o = rect(36 mm, 8 mm, center: [60 mm, 34 mm]) }
+  g4 = extrude(g4_sk, 74 mm)
+  sketch g5_sk on xy(423.2 mm) { o = rect(580 mm, 100 mm, center: [0 mm, 0 mm], corner: 6 mm) }
+  g5 = extrude(g5_sk, 4 mm)
+  sketch g6_sk on xz(-34 mm) { o = circle(d: 16 mm, center: [-60 mm, 480 mm]) }
+  g6 = extrude(g6_sk, 68 mm)
+  color g6 "#c3c9ce"
+  sketch g7_sk on xz(-34 mm) { o = circle(d: 16 mm, center: [60 mm, 480 mm]) }
+  g7 = extrude(g7_sk, 68 mm)
+  color g7 "#c3c9ce"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

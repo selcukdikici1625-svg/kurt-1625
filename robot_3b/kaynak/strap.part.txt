@@ -1,0 +1,13 @@
+partdown 3
+part "Batarya kelepçesi" {
+  material "304 stainless"
+  color "#c3c9ce"
+  made by laser then bend
+  or made by waterjet, material "304 stainless"
+
+  sketch g1_sk on xz(-15 mm) { o = polygon([[-254 mm, 144 mm], [-223 mm, 144 mm], [-223 mm, 366.5 mm], [223 mm, 366.5 mm], [223 mm, 144 mm], [254 mm, 144 mm], [254 mm, 147 mm], [226 mm, 147 mm], [226 mm, 369.5 mm], [-226 mm, 369.5 mm], [-226 mm, 147 mm], [-254 mm, 147 mm]]) }
+  g1 = extrude(g1_sk, 30 mm)
+  frame tb = place(origin: [0, 0, 147 mm], z: [0, 0, 1], x: [1, 0, 0])
+  holes = hole(tb, at: [[-240 mm, 0], [240 mm, 0]], d: 11 mm, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

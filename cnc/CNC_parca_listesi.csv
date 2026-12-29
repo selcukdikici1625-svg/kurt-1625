@@ -1,0 +1,38 @@
+﻿No;Parça;Adet;Malzeme;Kalınlık mm;En mm;Boy mm;İç kesim;Kesim boyu m;Birim kg;İşlem;Dosya
+K01;Palet şasi plakası;2;6061-T6;18;1028,7;179,0;5;2,74;4,93;Lazer/su jeti, 1 sağ 1 sol. 42 ve 20 mm yuvaları kaynaktan sonra işle.;K01_18mm.dxf
+K02;Gergi yanağı;4;6061-T6;8;127,0;123,0;1;0,60;0,22;Su jeti. Gergi yuvası kaynaktan sonra işlenir.;K02_8mm.dxf
+K03;Şasi flanşı;8;6061-T6;10;96,0;96,0;5;0,62;0,21;Lazer. 38 mm iç delik kaynaktan sonra.;K03_10mm.dxf
+K04;Doğrultma kolu yanağı;8;S355;12;130,0;295,0;2;0,81;1,51;Lazer. Alt delik H8 raybalanır.;K04_12mm.dxf
+K05;Kol uyarı levhası;2;S355;4;828,0;56,0;0;1,75;1,45;Lazer.;K05_4mm.dxf
+K06;Menteşe braketi yanağı;8;S355;8;53,8;92,0;1;0,29;0,18;Lazer, gövdeye kaynak.;K06_8mm.dxf
+K07;Piston yatağı tabanı;2;5083-H111;4;580,0;100,0;0;1,35;0,62;Lazer.;K07_4mm.dxf
+K08;Piston yatağı yanağı;8;5083-H111;8;36,0;74,0;1;0,27;0,05;Lazer. 16 mm pim deliği rayba.;K08_8mm.dxf
+K09;Tarama kolu ana plakası;1;S355;10;420,0;130,0;8;1,36;4,22;Lazer.;K09_10mm.dxf
+K10;Tarama kolu kulağı;4;S355;8;70,0;104,0;1;0,37;0,33;Lazer. 20 mm delik H8.;K10_8mm.dxf
+K11;Çatı menteşe kulağı;2;6061-T6;12;50,0;93,0;1;0,30;0,10;Lazer. 12 mm delik H8.;K11_12mm.dxf
+K12;Çatı piston kulağı;2;6061-T6;8;70,0;62,0;1;0,27;0,06;Lazer.;K12_8mm.dxf
+K13;Direk ayağı;1;6061-T6;10;180,0;150,0;4;0,78;0,72;Lazer.;K13_10mm.dxf
+K14;Direk tacı;1;6061-T6;14;380,0;50,0;0;0,85;0,72;Su jeti.;K14_14mm.dxf
+K15;Çember ayağı;2;6061-T6;8;44,0;68,0;0;0,21;0,06;Lazer.;K15_8mm.dxf
+K16;Bogi yanağı;12;6061-T6;8;206,0;158,0;3;0,84;0,32;Lazer. Delikler kaynaktan sonra 20 H7.;K16_8mm.dxf
+K17;Cer dişlisi diski;4;6061-T6;10;219,0;219,0;7;1,52;0,81;Su jeti. Kesmeden önce paleti ölç.;K17_10mm.dxf
+K18;Arka tampon ayağı;2;6061-T6;9,6;80,0;92,0;4;0,45;0,18;Lazer.;K18_9.6mm.dxf
+K19;Arka tampon kolu;4;6061-T6;8;150,0;84,0;0;0,42;0,19;Lazer.;K19_8mm.dxf
+K20;Üst kapak;1;5083-H111;4;936,0;1314,0;38;6,54;12,70;Lazer. Kuyu ve takviyeler kaynaklanır.;K20_4mm.dxf
+K21;Servis kapağı;2;5083-H111;4;690,0;105,0;0;1,57;0,77;Lazer. Menteşe borusu kaynaklanır.;K21_4mm.dxf
+K22;Zemin tarama kapağı;1;HDPE;6;1080,0;250,0;8;2,81;1,54;CNC router.;K22_6mm.dxf
+K23;Ad plakası;1;304 paslanmaz;1,8;190,0;78,0;0;0,53;0,21;Lazer kesim ve kazıma.;K23_1.8mm.dxf
+
+No;Parça;Adet;Malzeme;Ölçü;;;;;;İşlem;
+T01;Yol tekeri mili;12;4140 çelik;Ø20 h6 x 163, iki uç M8 x 20;;;;;;CNC torna;
+T02;Gergi mili;2;4140 çelik;Ø20 h6 x 163, uçlar M8 x 20, ortada M10 dik delik;;;;;;CNC torna + freze;
+T03;Cer dişlisi göbeği;2;6061-T6;Ø64 x 110, delik Ø35 H7, 10 mm kama kanalı;;;;;;CNC torna + broş;
+T04;Cer dişlisi pimi;22;4140 çelik;Ø15 x 30;;;;;;CNC torna;
+T05;Doğrultma menteşe pimi;4;4140 çelik;Ø16 f7 x 84, iki uçta segman kanalı;;;;;;CNC torna;
+T06;Piston pimi;8;4140 çelik;Ø16 f7 x 48;;;;;;CNC torna;
+T07;Bogi göbek borusu;12;6061-T6;Ø38 x 22, delik Ø20 H7;;;;;;CNC torna;
+F01;Zemin tarama teknesi;1;HDPE;1080 x 250 x 42, et 9 mm, kol yuvaları;;;;;;CNC freze (STEP);
+F02;Palet şasi yatakları;2;6061-T6;Kaynaklı şasiyi tek bağlamada işle;;;;;;CNC freze (STEP);
+B01;Alt tekne sacı;1;5083-H111;4 mm, 524 x 1200 x 280 kapalı tekne;;;;;;Lazer + abkant (STEP);
+B02;Üst gövde sacı;1;5083-H111;3 mm, 1000 x 1320 x 180, üst kenar pahlı;;;;;;Lazer + abkant (STEP);
+B03;Batarya kelepçesi;2;304 paslanmaz;3 x 30 mm şerit, açılım yaklaşık 950 mm;;;;;;Lazer + abkant;

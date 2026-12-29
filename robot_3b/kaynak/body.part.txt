@@ -1,0 +1,54 @@
+partdown 3
+part "Üst gövde" {
+  material "5083-H111" (density: 2660 kg/m3, modulus: 71 GPa, yield: 125 MPa)
+  color "#e6e9ea"
+  made by laser then bend then weld then coat
+
+  param sac = 3 mm in 2..5 mm "Sac kalınlığı"
+  // Paletlerin üstünü örten geniş gövde; üst kenarları pahlı
+  sketch section on xz(-660 mm) { outline = polygon([[-500 mm, 420 mm], [500 mm, 420 mm], [500 mm, 566 mm], [470 mm, 600 mm], [-470 mm, 600 mm], [-500 mm, 566 mm]]) }
+  body = extrude(section, 1320 mm)
+  hollow = shell(open: body.top, wall: sac)
+  sketch well_plan on xy(430 mm) { w = rect(450 mm, 1120 mm, corner: 10 mm) }
+  floor_window = cut(well_plan, depth: 30 mm)
+  sketch rail_plan on xy(588 mm) { rail = rect(936 mm, 1314 mm) - rect(872 mm, 1250 mm, corner: 8 mm) }
+  rail = extrude(rail_plan, 12 mm)
+  // Cihazların cıvatalandığı kaynaklı tepsiler
+  sketch tray_sk on xy(422.5 mm) { t = repeat(rect(226 mm, 660 mm, corner: 6 mm), at: [[-375 mm, 0], [375 mm, 0]]) }
+  trays = extrude(tray_sk, 8.5 mm)
+  // why: kaldırma yükü ince kapağa değil, bu dikmelerle alt tekneye binsin
+  sketch post_sk on xy(422 mm) { p = repeat(circle(d: 36 mm), at: [[-243 mm, -582 mm], [243 mm, -582 mm], [-243 mm, 582 mm], [243 mm, 582 mm]]) }
+  posts = extrude(post_sk, 178 mm)
+  // Servis kapaklarının açıklığı ve menteşe kulakları
+  sketch door_sk on yz { d = rect(664 mm, 90 mm, center: [0, 511 mm], corner: 12 mm) }
+  door_windows = cut(door_sk)
+  sketch lug_sk on xz(358 mm) { l = polygon([[498 mm, 556 mm], [502 mm, 556 mm], [512 mm, 563 mm], [512 mm, 574 mm], [498 mm, 574 mm], [490 mm, 576 mm], [490 mm, 566 mm]]) - circle(d: 5.4 mm, center: [506 mm, 569 mm]) }
+  lug_a = extrude(lug_sk, 7 mm)
+  lug_b = mirror(lug_a, across: xz)
+  lugs_left = mirror(lug_a + lug_b, across: yz)
+  // Anten ayağı için dış takviye
+  sketch ant_sk on xz(-659 mm) { p = rect(200 mm, 170 mm, center: [390 mm, 512 mm], corner: 8 mm) }
+  antenna_pad = extrude(ant_sk, 9 mm, down: true)
+  frame floor_in = place(origin: [0, 0, 423 mm], z: [0, 0, 1], x: [1, 0, 0])
+  floor_bolts = hole(floor_in, at: [[-243 mm, -480 mm], [-243 mm, -330 mm], [-243 mm, -165 mm], [-243 mm, 0 mm], [-243 mm, 165 mm], [-243 mm, 330 mm], [-243 mm, 480 mm], [243 mm, -480 mm], [243 mm, -330 mm], [243 mm, -165 mm], [243 mm, 0 mm], [243 mm, 165 mm], [243 mm, 330 mm], [243 mm, 480 mm], [-120 mm, -582 mm], [0 mm, -582 mm], [120 mm, -582 mm], [-120 mm, 582 mm], [0 mm, 582 mm], [120 mm, 582 mm]], d: 9 mm, depth: 5 mm)
+  cover_taps = hole(rail.top, at: [[-452 mm, -600 mm], [-452 mm, -450 mm], [-452 mm, -300 mm], [-452 mm, -150 mm], [-452 mm, 0 mm], [-452 mm, 150 mm], [-452 mm, 300 mm], [-452 mm, 450 mm], [-452 mm, 600 mm], [452 mm, -600 mm], [452 mm, -450 mm], [452 mm, -300 mm], [452 mm, -150 mm], [452 mm, 0 mm], [452 mm, 150 mm], [452 mm, 300 mm], [452 mm, 450 mm], [452 mm, 600 mm], [-330 mm, -638 mm], [-110 mm, -638 mm], [110 mm, -638 mm], [330 mm, -638 mm], [-330 mm, 638 mm], [-110 mm, 638 mm], [110 mm, 638 mm], [330 mm, 638 mm]], thread: "M6", depth: 12 mm)
+  eye_taps = hole(posts.top, at: [[-243 mm, -582 mm], [243 mm, -582 mm], [-243 mm, 582 mm], [243 mm, 582 mm]], thread: "M12", depth: 26 mm)
+  // M12 konnektörleri
+  connector_holes = hole(body.front, at: [[-300 mm, 480 mm], [-240 mm, 480 mm], [-180 mm, 480 mm], [-120 mm, 480 mm], [120 mm, 480 mm], [180 mm, 480 mm], [240 mm, 480 mm], [300 mm, 480 mm]], d: 16.4 mm, depth: 3 mm)
+  ant_taps = hole(antenna_pad.back, at: [[-310 mm, 450 mm], [-310 mm, 512 mm], [-310 mm, 574 mm], [-470 mm, 450 mm], [-470 mm, 512 mm], [-470 mm, 574 mm]], thread: "M8", depth: 11 mm)
+  isolator_hole = hole(body.back, at: [-135 mm, 535 mm], d: 47 mm, depth: 3 mm)
+  isolator_taps = hole(body.back, at: [[-159 mm, 511 mm], [-159 mm, 559 mm], [-111 mm, 511 mm], [-111 mm, 559 mm]], thread: "M5", depth: 3 mm)
+  vent_hole = hole(body.back, at: [420 mm, 510 mm], d: 40.4 mm, depth: 3 mm)
+  tray_taps_r = hole(trays.top, at: [[300 mm, 45 mm], [450 mm, 45 mm], [300 mm, 325 mm], [450 mm, 325 mm], [345 mm, -196 mm], [438 mm, -196 mm], [345 mm, 16 mm], [438 mm, 16 mm]], thread: "M5", depth: 10 mm)
+  tray_taps_l = hole(trays.top, at: [[-300 mm, -290 mm], [-300 mm, -100 mm], [-300 mm, 100 mm], [-300 mm, 290 mm]], thread: "M6", depth: 10 mm)
+  // Doğrultma pistonlarının körüklü geçişi ve ultrasonik sensör delikleri
+  sketch arm_slot_sk on yz(0 mm) { s = repeat(rect(44 mm, 128 mm, corner: 8 mm), at: [[-440 mm, 494 mm], [440 mm, 494 mm]]) }
+  arm_slots = cut(arm_slot_sk, depth: 1040 mm, both: true)
+  sketch son_sk on yz(0 mm) { s = repeat(circle(d: 27 mm), at: [[-560 mm, 480 mm], [560 mm, 480 mm]]) }
+  sonar_side = cut(son_sk, depth: 1040 mm, both: true)
+  sketch son_f_sk on xz(660 mm) { s = repeat(circle(d: 27 mm), at: [[-400 mm, 540 mm], [60 mm, 470 mm], [400 mm, 540 mm]]) }
+  sonar_front = cut(son_f_sk, depth: 20 mm, both: true)
+  sketch son_b_sk on xz(-660 mm) { s = circle(d: 27 mm, center: [-350 mm, 520 mm]) }
+  sonar_back = cut(son_b_sk, depth: 20 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
