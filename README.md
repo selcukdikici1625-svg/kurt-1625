@@ -114,3 +114,9 @@ Debian için üç paket: `kurt1625-ortak`, `kurt1625-robot`, `kurt1625-alici`. H
 HF yayını, frekans tahsisi ve şifreli haberleşme Türkiye'de BTK izni ister (5809 sayılı Kanun md. 39, 23.10.2010 tarih ve 27738 sayılı yönetmelik). Verici, izin belgesi numarası girilmeden açılmaz.
 
 Yapmadan önce okuyun: [docs/GUVENLIK.md](docs/GUVENLIK.md)
+
+## Makale (ön baskı)
+
+Selçuk Dikici, *Simulation-Based Design of Unarmed Tracked Robots for Radiation Survey and Hazard Marking in Civil Protection*, 30 Aralık 2026: [PDF, İngilizce](docs/preprint-survey-robots.pdf)
+
+Hakem değerlendirmesinden geçmemiştir. Claude (Anthropic) desteğiyle hazırlanmıştır.
