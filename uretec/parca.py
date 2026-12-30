@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,'/home/claude/kurt/uretec')
+import sys;sys.path.insert(0,'/home/user/kurt/uretec')
 from gk import *
 A=[]
 def dur(p):A.append(p.son())
@@ -144,8 +144,8 @@ for sd,ax,s0 in(('right','yz(508.2 mm)',1),('left','yz(-508.2 mm)',-1)):
             q.sk(ax,pg(1)+' + '+pg(-1),.5+(.3 if i else 0),ad='logo_'+k,ex='' if s0>0 else ', down: true',renk=c)
         t=t.replace('  // Çeyrek tur kilitler','  // Kurt logosu\n'+'\n'.join(q.l)+'\n  // Çeyrek tur kilitler');open(P+f'door_{sd}.part.txt','w').write(t)
 import shutil
-for n in('screw',):shutil.copy('/home/claude/cad-975f/project/screw.part.txt',P)
-t=open('/home/claude/cad-975f/project/lifting_eye.part.txt').read().replace('M10 x 17','M12 x 20').replace('230 kg','340 kg').replace('170 kg','240 kg').replace('Kaldırma halkası M10','Kaldırma halkası M12').replace('s = circle(d: 10 mm)','s = circle(d: 12 mm)').replace('extrude(shank_sk, 17 mm','extrude(shank_sk, 20 mm');open(P+'lifting_eye.part.txt','w').write(t)
+for n in('screw',):shutil.copy('/home/user/cad-975f/project/screw.part.txt',P)
+t=open('/home/user/cad-975f/project/lifting_eye.part.txt').read().replace('M10 x 17','M12 x 20').replace('230 kg','340 kg').replace('170 kg','240 kg').replace('Kaldırma halkası M10','Kaldırma halkası M12').replace('s = circle(d: 10 mm)','s = circle(d: 12 mm)').replace('extrude(shank_sk, 17 mm','extrude(shank_sk, 20 mm');open(P+'lifting_eye.part.txt','w').write(t)
 json.dump(A,open('/tmp/A.json','w'));print(len(A),A)
 
 t=open(P+'body.part.txt').read()

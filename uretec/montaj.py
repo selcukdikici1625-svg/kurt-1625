@@ -1,5 +1,5 @@
 import json,sys
-sys.path.insert(0,'/home/claude/kurt/uretec');from gk import P,f
+sys.path.insert(0,'/home/user/kurt/uretec');from gk import P,f
 A=json.load(open('/tmp/A.json'));U=[];J=[];F=[]
 use=lambda n,p=None,ek='':U.append(f'  use {n} = part("{p or n}.part"{", "+ek if ek else ""})')
 jn=lambda n,k,a,b,ek='':J.append(f'  joint {n} = {k}({a}, {b}, same_way: true{", "+ek if ek else ""})')

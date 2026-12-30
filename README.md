@@ -119,4 +119,4 @@ Yapmadan önce okuyun: [docs/GUVENLIK.md](docs/GUVENLIK.md)
 
 Selçuk Dikici, *Simulation-Based Design of Unarmed Tracked Robots for Radiation Survey and Hazard Marking in Civil Protection*, 30 Aralık 2026: [PDF, İngilizce](docs/preprint-survey-robots.pdf) · DOI: [10.5281/zenodo.25772966](https://doi.org/10.5281/zenodo.25772966)
 
-Hakem değerlendirmesinden geçmemiştir. Claude (Anthropic) desteğiyle hazırlanmıştır.
+Hakem değerlendirmesinden geçmemiştir.

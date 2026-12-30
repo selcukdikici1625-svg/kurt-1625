@@ -1,5 +1,5 @@
 import json,os
-P='/home/claude/cad-8a9e/project/'
+P='/home/user/cad-8a9e/project/'
 f=lambda v:f"{round(v,3):g} mm"
 AL='"5083-H111" (density: 2660 kg/m3, modulus: 71 GPa, yield: 125 MPa)';T6='"6061-T6"';HD='"HDPE" (density: 960 kg/m3)';ST='"S355" (density: 7850 kg/m3, modulus: 210 GPa, yield: 355 MPa)'
 GRI,PET,SAR,KOY,MET="#e6e9ea","#0f5a6b","#f2c200","#4a5056","#c3c9ce"
@@ -32,7 +32,7 @@ class Pr:
     def son(s,o=True):
         if o:s('frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])')
         s.l.append('}');open(P+s.ad+'.part.txt','w').write('\n'.join(s.l)+'\n');return s.ad
-K=json.load(open('/home/claude/kurt/logo/kurt.json'))
+K=json.load(open('/home/user/kurt/logo/kurt.json'))
 def kurt(p,pl,cx,cy,h,kal,aynala=1,ters=False):
     """Logo katmanları: her renk ayrı kabartma. pl düzleminde merkez cx,cy, yükseklik h."""
     s=h/202;R=dict(kulak_ve_yuz="#ffffff",kulak_ic=SAR,kas=PET,goz=SAR,yanak=PET,burun_sirt=PET,burun=PET)

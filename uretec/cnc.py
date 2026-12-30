@@ -4,7 +4,7 @@ from shapely.geometry import Polygon
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Polygon as MP
-O='/home/claude/kurt/cnc/';os.makedirs(O+'dxf',exist_ok=True)
+O='/home/user/kurt/cnc/';os.makedirs(O+'dxf',exist_ok=True)
 d=json.load(open('/tmp/k/fine.json'));B={b['id'].split('#')[1]:b for b in d['bodies']}
 def mesh(n):
     b=B[n];s=d['shapes'][b['shape']];g=lambda k,t:np.frombuffer(base64.b64decode(s[k]),t).reshape(-1,3);return trimesh.Trimesh(g('positions','<f4').astype(float),g('indices','<u4').astype(int),process=True)
@@ -41,7 +41,7 @@ OZEL={'K05':[yuv(828,56,8)],'K06':[np.array([(0,0),(0,56),(15.8,92),(45.8,92),(5
 'K10':[np.array([(0,0),(0,104),(70,80),(70,24)],float),cem(48,52,20.2)],'K18':[yuv(80,92,4)]+[cem(x,y,9) for x in(22,58) for y in(8,84)],'K19':[np.array([(0,0),(0,84),(150,62),(150,26)],float)],'K21':[yuv(690,105,12)]}
 def daire(c):
     p=np.array(c);m=(p.max(0)+p.min(0))/2;r=np.hypot(*(p-m).T);return (m,r.mean()) if len(p)>10 and r.std()/r.mean()<.006 else None
-satir=[];pdf=PdfPages(O+'KURT_1625_CNC_cizimleri.pdf');logo=plt.imread('/home/claude/kurt/logo/kurt_logo.png')
+satir=[];pdf=PdfPages(O+'KURT_1625_CNC_cizimleri.pdf');logo=plt.imread('/home/user/kurt/logo/kurt_logo.png')
 def antet(fig,no,ad,alt):
     a=fig.add_axes([0,.0,1,.105]);a.axis('off');a.add_patch(plt.Rectangle((0,0),1,1,fc='#0b4f5c'));a.set(xlim=(0,1),ylim=(0,1));a.text(.105,.62,f'{no}  {ad}',color='w',size=15,weight='bold',va='center');a.text(.105,.27,alt,color='w',size=8.5,va='center');a.text(.985,.62,'KURT 1625',color='#ffc400',size=13,weight='bold',ha='right',va='center');a.text(.985,.27,'Tasarım: Selçuk Dikici  |  Ölçüler mm  |  Genel tolerans ISO 2768-m',color='w',size=7.5,ha='right',va='center')
     q=fig.add_axes([.02,.012,.07,.08]);q.imshow(logo);q.axis('off')

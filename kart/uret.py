@@ -111,7 +111,7 @@ def kart():
     for t,x,y,z,l in (('KURT-IO v1',15,45.7,1.3,pb.F_SilkS),('+24V',15.2,12,.9,pb.F_SilkS),('-',14.2,18,1.2,pb.F_SilkS),('A',14.3,26,1,pb.F_SilkS),('B',14.3,31.1,1,pb.F_SilkS),('G',14.3,36.2,1,pb.F_SilkS),('GEIGER',58.5,38.6,1,pb.F_SilkS),('Tasarim: Selcuk Dikici',34,44.5,1.2,pb.B_SilkS)):
         T=pb.PCB_TEXT(b);T.SetText(t);T.SetPosition(v(x,y));T.SetLayer(l);T.SetTextSize(pb.VECTOR2I(mm(z),mm(z)));T.SetTextThickness(mm(z*.15));T.SetMirrored(l==pb.B_SilkS);b.Add(T)
     # arkaya kurt logosu
-    P=json.load(open('/home/claude/kurt/logo/kurt.json'));sc=.07;cx,cy=34,24
+    P=json.load(open('/home/user/kurt/logo/kurt.json'));sc=.07;cx,cy=34,24
     for k,p in P.items():
         if k in('kulak_ve_yuz',):continue
         for sg in(1,-1):
